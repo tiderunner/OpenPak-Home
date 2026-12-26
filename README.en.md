@@ -20,21 +20,12 @@ Switch, with **OpenPak eShop** and **OpenPak Community** in the HOME menu, plus 
 > Based on [2on1 Installer](https://github.com/natsumecy/2on1-installer) by natsumecy (MIT). **Unofficial fork**, not maintained or supported by natsumecy.
 > Free and open source. Not affiliated with natsumecy, OpenPak or Nintendo. Use at your own risk.
 
-## Before / after
+## Legal
 
-Screenshots from the console (German system language), games and profile picture blurred.
-
-**1. Switch design:** the usual HOME Menu, with OpenPak
-
-<img src="docs/home-stock.jpg" width="640" alt="1. Switch design">
-
-**2. New design:** the Switch 2 look, with the stock icons
-
-<img src="docs/home-new.jpg" width="640" alt="2">
-
-**3. New design + OpenPak:** OpenPak eShop, Community and Rewards
-
-<img src="docs/home-new-openpak.jpg" width="640" alt="3">
+- **Independent fan project.** Not affiliated with, endorsed or reviewed by Nintendo or the OpenPak project. Please report questions and bugs [here](https://github.com/tiderunner/openpak-home/issues), not to OpenPak.
+- The repo contains no Nintendo system files, keys, games or artwork, and no OpenPak code or artwork. The app reads icons only on your own console.
+- No support for piracy. For your own console only, at your own risk. Modified system files can breach Nintendo's terms of use and lead to a ban.
+- "Nintendo" and "Switch" are trademarks of Nintendo. "OpenPak" belongs to the OpenPak project.
 
 ## The installer
 

@@ -1,5 +1,6 @@
 # OpenPak HOME 1.11.0
 
+- Die Projektseite kommt ohne Screenshots der Konsolen-Oberfläche aus, dafür mit einem Abschnitt **Rechtliches**
 - **Neuer Startbildschirm:** Du wählst den Switch-2-Look mit **OpenPak-Buttons** (braucht OpenPak) oder mit den normalen **Switch-Buttons** (wie im 2on1 von natsumecy, geht auch ohne OpenPak)
 - Mit Switch-Buttons ändern sich nur die Symbole, OpenPak läuft dahinter weiter
 - Passt die Wahl nicht zum installierten Design, zeigt die App **Neu installieren**

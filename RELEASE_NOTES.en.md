@@ -1,5 +1,6 @@
 # OpenPak HOME 1.11.0
 
+- The project page no longer shows screenshots of the console UI and has a **Legal** section
 - **New start screen:** choose the Switch 2 look with **OpenPak buttons** (needs OpenPak) or with the usual **Switch buttons** (as in 2on1 by natsumecy, works without OpenPak)
 - With Switch buttons only the icons change, OpenPak keeps working behind them
 - If your choice differs from the installed design, the app shows **Reinstall needed**
