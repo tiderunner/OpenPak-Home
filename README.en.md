@@ -46,8 +46,9 @@ Rendered on a PC, not photos.
 1. With OpenPak: select **OpenPak** in the OpenPak Switch Patcher.
 2. Copy `openpak-home.nro` from the [releases](https://github.com/tiderunner/openpak-home/releases)
    to `sdmc:/switch/OpenPak-Home/`.
-3. Start it from the homebrew menu, choose **OpenPak buttons** or **Switch buttons**, then **Install design** and keep **HOME menu** checked.
-4. Reboot.
+3. Start it from the homebrew menu and, the first time, choose **OpenPak buttons** or **Switch buttons**.
+4. Choose **Install design** and keep **HOME menu** checked.
+5. Reboot.
 
 To remove it, choose **Remove design** in the app and reboot.
 
@@ -81,7 +82,7 @@ If HOME no longer starts, **Disable design** moves the design files into a backu
 - Do not mix with NXThemes Installer or other themes.
 - The OpenPak notification (overlay) is not adapted.
 - Switching back to Nintendo? Install OpenPak HOME again, otherwise the OpenPak icons stay.
-- **Console does not boot?** Delete `atmosphere/contents/0100000000001000` on the SD card.
+- **HOME does not start?** Use **OpenPak HOME SOS** in hekate, or delete `atmosphere/contents/0100000000001000` on the SD card.
 
 ## Credits and license
 

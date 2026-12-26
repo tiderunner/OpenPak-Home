@@ -46,8 +46,9 @@ Am PC gerendert, keine Fotos.
 1. Mit OpenPak: im OpenPak Switch Patcher **OpenPak** auswählen.
 2. `openpak-home.nro` aus den [Releases](https://github.com/tiderunner/openpak-home/releases)
    nach `sdmc:/switch/OpenPak-Home/` kopieren.
-3. Im Homebrew-Menü starten, **OpenPak-Buttons** oder **Switch-Buttons** und dann **Design installieren** wählen und **HOME-Menü** angehakt lassen.
-4. Neu starten.
+3. Im Homebrew-Menü starten und beim ersten Mal **OpenPak-Buttons** oder **Switch-Buttons** wählen.
+4. **Design installieren** wählen und **HOME-Menü** angehakt lassen.
+5. Neu starten.
 
 Zum Entfernen in der App **Design entfernen** wählen und neu starten.
 
@@ -82,7 +83,7 @@ Startet HOME nicht mehr, verschiebt **Design abschalten** die Design-Dateien in 
 - Nicht mit NXThemes Installer oder anderen Themes mischen.
 - Die OpenPak-Benachrichtigung (Overlay) ist nicht angepasst.
 - Zurück auf Nintendo? OpenPak HOME neu installieren, sonst bleiben die OpenPak-Symbole.
-- **Konsole startet nicht?** Auf der SD-Karte den Ordner `atmosphere/contents/0100000000001000` löschen.
+- **HOME startet nicht?** In hekate **OpenPak HOME SOS** nutzen, oder auf der SD-Karte den Ordner `atmosphere/contents/0100000000001000` löschen.
 
 ## Credits und Lizenz
 
