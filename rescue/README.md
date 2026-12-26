@@ -1,26 +1,26 @@
-# OpenPak HOME Rettung
+# OpenPak HOME rescue
 
-Ein eigener Payload für den Fall, dass das HOME-Menü nach einem Firmware-Update nicht mehr startet.
-**Design abschalten** verschiebt die Dateien der App aus `atmosphere/contents` in ein neues Backup unter
-`switch/OpenPak-Home/backups/`. Die App kann es wieder laden. Danach startet hekate von selbst. Welche Dateien das sind, schreibt die App in
-`switch/OpenPak-Home/rescue.txt`. Andere Mods bleiben unberührt.
+A payload of its own for the case that the HOME menu no longer starts after a firmware update.
+**Disable design** moves the app's files from `atmosphere/contents` into a new backup under
+`switch/OpenPak-Home/backups/`. The app can load it again. hekate then starts by itself. The app lists these files in
+`switch/OpenPak-Home/rescue.txt`. Other mods are left alone.
 
-![Menü](../docs/rescue.png)
+![Menu](../docs/rescue.png)
 
-## Testen
+## Testing
 
-Die App legt beim Start alles selbst an (wenn es den Ordner `bootloader` gibt):
+On start the app puts everything in place itself (if there is a `bootloader` folder):
 
 - `bootloader/payloads/openpak-home-rescue.bin`
-- `bootloader/ini/openpak-home.ini` (Boot-Eintrag)
-- `bootloader/res/openpak_home_nobox.bmp` (Symbol)
+- `bootloader/ini/openpak-home.ini` (boot entry)
+- `bootloader/res/openpak_home_nobox.bmp` (icon)
 
-In hekate dann **Launch → More Configs → OpenPak HOME SOS**.
+Then in hekate: **Launch → More Configs → OpenPak HOME SOS**.
 
-Bedienung: mit Lautstärke wählen, mit Power bestätigen (kein Touch).
-Nach drei Minuten ohne Eingabe schaltet sich die Konsole aus. „Zurück zu hekate“ startet `bootloader/update.bin`.
+Controls: select with volume, confirm with power (no touch).
+The console powers off after three minutes without input. "Back to hekate" starts `bootloader/update.bin`.
 
-## Lizenz
+## Licence
 
-Der Payload wird mit dem Quellcode von [hekate](https://github.com/CTCaer/hekate) (v6.5.6, naehrwert und CTCaer)
-gebaut und steht wie dieser unter der GPL-2.0 (siehe [LICENSE](LICENSE)). Die App selbst bleibt unter MIT.
+The payload is built with the source of [hekate](https://github.com/CTCaer/hekate) (v6.5.6, naehrwert and CTCaer)
+and is under the GPL-2.0 like it (see [LICENSE](LICENSE)). The app itself stays under MIT.
