@@ -176,11 +176,21 @@ void ui_circle(float cx, float cy, float r, Color c) {
         }
 }
 
-void ui_image(int x, int y, int w, int h, int r, const uint8_t *rgb) {
-    for (int py = 0; py < h; py++)
-        for (int px = 0; px < w; px++, rgb += 3) {
-            bool corner = (px < r || px >= w - r) && (py < r || py >= h - r);
-            blend_rgb(x + px, y + py, rgb[0], rgb[1], rgb[2], corner ? cover(x + px + 0.5f, y + py + 0.5f, x, y, w, h, r) : 1);
+void ui_mask(int x, int y, int size, const uint8_t *a, const uint8_t (*rgb)[1600], Color c) {
+    for (int py = 0; py < size; py++)
+        for (int px = 0; px < size; px++) {
+            float u = (px + 0.5f) * 40 / size - 0.5f, v = (py + 0.5f) * 40 / size - 0.5f;
+            int iu = (int)(u + 1) - 1, iv = (int)(v + 1) - 1;
+            float fu = u - iu, fv = v - iv, sum = 0;
+            for (int k = 0; k < 4; k++) {
+                int sx = iu + (k & 1), sy = iv + (k >> 1);
+                if (sx < 0 || sy < 0 || sx >= 40 || sy >= 40) continue;
+                sum += a[sy * 40 + sx] * ((k & 1) ? fu : 1 - fu) * ((k >> 1) ? fv : 1 - fv);
+            }
+            if (sum <= 0) continue;
+            int at = (iv < 0 ? 0 : iv > 39 ? 39 : iv) * 40 + (iu < 0 ? 0 : iu > 39 ? 39 : iu);
+            if (rgb) blend_rgb(x + px, y + py, rgb[0][at], rgb[1][at], rgb[2][at], sum / 255);
+            else blend(x + px, y + py, c, sum / 255);
         }
 }
 

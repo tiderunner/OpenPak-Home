@@ -1,7 +1,7 @@
 // Screens in the successor's System Settings style (dark theme): header with a rule, a left list
 // whose selected row is lighter and carries the turning rainbow cursor, a vertical rule, details
 // on the right, a footer rule fading at both ends with the button guide on the right. Dialogs dim
-// the screen behind them. Drawn in code, except the start screen's two pictures of HOME (tools/start_art.py).
+// the screen behind them. Everything is drawn in code: no Nintendo artwork.
 #include <stdio.h>
 #include <string.h>
 #include "screens.h"
@@ -307,11 +307,64 @@ static void main_screen(const View *v, bool focus) {
     footer(h, 5, left);
 }
 
-// ---- start screen: the successor look with OpenPak's or the Switch's buttons, each as a picture of HOME ----
+// ---- start screen: the successor look with OpenPak's or the Switch's buttons, each drawn small ----
 #define CARD_W 560
 #define CARD_H 455
 #define CARD_Y 175
 static int card_x(int i) { return 60 + i * 600; }
+
+// A HOME menu in small (2/5 of the screen), drawn here: nothing of the console's artwork is in the
+// app. The three buttons the two choices differ in show the console's own icons when they were read.
+static void dock_icon(int cx, int cy, int i, Color c) {
+    switch (i) {
+    case 0: ui_circle(cx, cy, 8, c); ui_circle(cx, cy, 5, PLATE); ui_circle(cx, cy, 2, c); break;          // online
+    case 1: ui_frame(cx - 9, cy - 8, 18, 14, 3, 2, c); ui_hline(cx - 5, cy - 4, 10, 2, c, 0);             // news
+            ui_hline(cx - 5, cy, 10, 2, c, 0); ui_rect(cx - 3, cy + 6, 6, 3, 1, c); break;
+    case 2: ui_frame(cx - 8, cy - 4, 16, 13, 2, 2, c); ui_frame(cx - 4, cy - 9, 8, 8, 4, 2, c); break;    // shop
+    case 3: ui_frame(cx - 10, cy - 7, 20, 15, 2, 2, c); ui_circle(cx - 3, cy + 2, 3, c);                  // album
+            ui_circle(cx + 3, cy + 3, 2, c); break;
+    case 4: ui_frame(cx - 9, cy - 3, 18, 12, 2, 2, c); ui_hline(cx - 6, cy - 6, 12, 2, c, 0);             // share
+            ui_hline(cx - 3, cy - 9, 6, 2, c, 0); break;
+    case 5: ui_frame(cx - 10, cy - 6, 20, 13, 6, 2, c); ui_circle(cx - 4, cy, 2, c);                      // controller
+            ui_circle(cx + 4, cy, 2, c); break;
+    case 6: ui_frame(cx - 6, cy - 9, 12, 18, 2, 2, c); ui_hline(cx - 2, cy + 4, 4, 2, c, 0); break;       // console
+    case 7: for (int k = 0; k < 4; k++) ui_rect(cx - 2 + (k == 0 ? -7 : k == 1 ? 7 : 0),                  // settings
+                                                cy - 2 + (k == 2 ? -7 : k == 3 ? 7 : 0), 4, 4, 1, c);
+            ui_circle(cx, cy, 6, c); ui_circle(cx, cy, 3, PLATE); break;
+    default: ui_circle(cx, cy + 1, 8, c); ui_circle(cx, cy + 1, 6, PLATE);                                // power
+             ui_rect(cx - 3, cy - 9, 6, 8, 0, PLATE); ui_vline(cx - 1, cy - 9, 9, 2, c); break;
+    }
+}
+
+static void miniature(const View *v, int x, int y, bool openpak, const ButtonIcon *icons) {
+    static const Color TILE[4] = {RGB(58, 96, 128), RGB(120, 92, 140), RGB(96, 120, 92), RGB(140, 104, 84)};
+    const Color green = RGB(64, 180, 80), blue = RGB(70, 130, 235), grey = RGB(150, 150, 158), teal = RGB(78, 211, 196);
+    ui_rect(x, y, 512, 288, 12, BG);
+    ui_circle(x + 36, y + 26, 12, LINE);                                       // profile
+    ui_text_right(x + 440, y + 31, 13, FG, "12:00");
+    ui_frame(x + 462, y + 21, 24, 12, 3, 2, FG); ui_rect(x + 465, y + 24, 14, 6, 1, green);             // battery
+    for (int i = 0; i < 5; i++) {                                              // games
+        int tx = x + 42 + i * 108;
+        ui_rect(tx, y + 78, i < 4 ? 102 : 38, 102, 6, TILE[i % 4]);
+        if (i < 4) ui_circle(tx + 51, y + 129, 18, RGBA(255, 255, 255, 60));
+    }
+    ui_rainbow(x + 39, y + 75, 108, 108, 9, 3, phase(v));
+    ui_rect(x + 87, y + 204, 338, 40, 20, PLATE);
+    const Color dock[9] = {openpak ? teal : RGB(235, 60, 60), green, openpak ? teal : RGB(240, 100, 60), blue,
+                           openpak ? RGB(240, 185, 40) : teal, grey, grey, grey, grey};
+    static const int REAL[9] = {BTN_ONLINE, -1, BTN_SHOP, -1, BTN_SHARE, -1, -1, -1, -1};
+    for (int i = 0; i < 9; i++) {
+        int cx = x + 108 + i * 37, cy = y + 224;
+        const ButtonIcon *b = REAL[i] >= 0 && icons && icons[REAL[i]].ok ? &icons[REAL[i]] : NULL;
+        if (!b) { dock_icon(cx, cy, i, dock[i]); continue; }
+        if (b->has_disc) ui_circle(cx, cy, 15, RGB(b->disc[0], b->disc[1], b->disc[2]));
+        int size = b->has_disc ? 22 : 24;
+        ui_mask(cx - size / 2, cy - size / 2, size, b->a, b->colour ? b->rgb : NULL, RGB(b->tint[0], b->tint[1], b->tint[2]));
+    }
+    ui_frame(x + 22, y + 267, 28, 13, 3, 2, FG);                               // handheld, and the hints
+    ui_button_glyph(x + 400, y + 273, 14, '+', FG, BG); ui_rect(x + 418, y + 270, 30, 6, 3, LINE);
+    ui_button_glyph(x + 456, y + 273, 14, 'A', FG, BG); ui_rect(x + 474, y + 270, 26, 6, 3, LINE);
+}
 
 static void start_screen(const View *v, bool focus) {
     header(tr(T_APP));
@@ -323,8 +376,7 @@ static void start_screen(const View *v, bool focus) {
         bool sel = v->start_sel == i, op = i == START_OPENPAK;
         ui_rect(x, CARD_Y, CARD_W, CARD_H, 16, PLATE);
         if (sel && focus) cursor(v, x, CARD_Y, CARD_W, CARD_H, 16);
-        if (v->start_img[i]) ui_image(x + 24, CARD_Y + 20, START_W, START_H, 12, v->start_img[i]);
-        else ui_rect(x + 24, CARD_Y + 20, START_W, START_H, 12, BG);
+        miniature(v, x + 24, CARD_Y + 20, op, op ? v->icons_op : v->icons_sw);
         ui_text(x + 24, 516, 28, sel ? ACCENT : FG, tr(op ? T_START_OP : T_START_SW));
         if (installed && op == v->installed_openpak) {
             int w = ui_text_width(18, tr(T_START_ACTIVE)) + 24;

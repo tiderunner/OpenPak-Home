@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include "core/ns2.h"
 #include "core/parts.h"
+#include "core/openpak.h"
 
 typedef enum {
     S_MAIN, S_BACKUPS, S_PARTS, S_START,                     // list screens; S_START: which buttons
@@ -19,8 +20,6 @@ typedef enum {
 enum { MAIN_INSTALL, MAIN_RESTORE, MAIN_REMOVE, MAIN_UPDATE, MAIN_COUNT };
 // cards of the start screen
 enum { START_OPENPAK, START_SWITCH };
-#define START_W 512
-#define START_H 288
 // rows of the parts screen besides the parts themselves
 enum { ITEM_NS2 = 100, ITEM_INSTALL = 101, ITEM_OPENPAK = 102, ITEM_ULTRAHAND = 103 };
 enum { STATE_SHOWN_NONE, STATE_SHOWN_BASIC, STATE_SHOWN_OTHER };
@@ -42,7 +41,7 @@ typedef struct {
     bool reinstall;                  // OpenPak changed since HOME was installed
     bool icons_differ;               // the installed buttons are not the chosen ones
     bool installed_openpak;          // HOME was installed with the OpenPak buttons
-    const uint8_t *start_img[2];     // start screen: HOME with each choice, START_W x START_H RGB; NULL = none
+    const ButtonIcon *icons_op, *icons_sw;   // BTN_COUNT each for the start screen; NULL = not read
     const char *message;             // dialog / error text ('\n' separated)
     bool fatal;                      // error dialog closes the app
     const char *ptitle, *pwhat;      // progress
