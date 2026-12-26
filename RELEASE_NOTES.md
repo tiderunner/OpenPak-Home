@@ -1,5 +1,8 @@
 # OpenPak HOME 1.11.0
 
+- **Neuer Startbildschirm:** Du wählst zwischen **Original Switch** (normales HOME-Menü mit den OpenPak-Buttons, braucht OpenPak) und **Switch-2-Look** (basiert auf 2on1 von natsumecy, geht auch ohne OpenPak)
+- **Original Switch** entfernt ein installiertes Design, vorher mit Backup
+- Vom Hauptmenü kommst du mit **B** zurück zur Auswahl
 - **Neue Sprachen:** Französisch, Spanisch, Portugiesisch (Portugal) und Portugiesisch (Brasilien). Französisch beruht auf der Übersetzung von natsumecy
 - Das Ultrahand-Menü gibt es jetzt auch auf Französisch, Spanisch und Portugiesisch
 - **Rettungsmenü für hekate:** Startet HOME nicht mehr (z. B. nach einem Firmware-Update), schaltet es das Design ab, ganz ohne PC

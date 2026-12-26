@@ -40,6 +40,7 @@ Screenshots von der Konsole, Spiele und Profilbild unkenntlich gemacht.
 
 Am PC gerendert, keine Fotos.
 
+<img src="docs/screens/de-start.png" width="420" alt="Startbildschirm">
 <img src="docs/screens/de-main.png" width="420" alt="Hauptmenü">
 <img src="docs/screens/de-install.png" width="420" alt="Auswahl">
 <img src="docs/screens/de-backups.png" width="420" alt="Backups">
@@ -47,23 +48,23 @@ Am PC gerendert, keine Fotos.
 ## Voraussetzungen
 
 - Switch mit Atmosphère, Firmware **22.5.0, 23.0.1, 23.5.0 oder 23.6.0**
-- [OpenPak Switch Patcher](https://github.com/openpak/switch-patcher), auf **OpenPak** umgeschaltet
+- Für **Original Switch** und die OpenPak-Buttons: [OpenPak Switch Patcher](https://github.com/openpak/switch-patcher), auf **OpenPak** umgeschaltet. Der **Switch-2-Look** geht auch ohne
 
 ## Installation
 
-1. Im OpenPak Switch Patcher **OpenPak** auswählen.
+1. Mit OpenPak: im OpenPak Switch Patcher **OpenPak** auswählen.
 2. `openpak-home.nro` aus den [Releases](https://github.com/tiderunner/openpak-home/releases)
    nach `sdmc:/switch/OpenPak-Home/` kopieren.
-3. Im Homebrew-Menü starten, **Design installieren** wählen und **HOME-Menü** angehakt lassen.
+3. Im Homebrew-Menü starten, **Switch-2-Look** und dann **Design installieren** wählen und **HOME-Menü** angehakt lassen.
 4. Neu starten.
 
-Zum Entfernen in der App **Design entfernen** wählen und neu starten.
+Zurück zum normalen HOME: am Startbildschirm **Original Switch** wählen (oder **Design entfernen**) und neu starten.
 
 ## Updates und Sprache
 
 - **Nach Update suchen** im Hauptmenü lädt die neueste Version direkt auf der Switch. Beim Start fragt die App GitHub nach einer neuen Version und zeigt dann einen Punkt an.
 - Der Schalter **OpenPak-Icons** unter „Installieren“ wählt zwischen OpenPak- und Original-Icons.
-- Nach einem Firmware-Update warnt die App, wenn OpenPak HOME neu installiert werden muss. Startet das HOME-Menü gar nicht mehr, hilft nur, den Ordner auf der SD-Karte zu löschen (siehe unten).
+- Nach einem Firmware-Update warnt die App, wenn OpenPak HOME neu installiert werden muss. Startet das HOME-Menü gar nicht mehr, hilft das Rettungsmenü **OpenPak HOME SOS** in hekate (unter **More Configs**).
 - **Ultrahand ist optional** (Schalter **Ultrahand-Menü**, standardmäßig aus): Paket **OpenPak HOME** mit OpenPak HOME aus/an, Icons, Backups löschen, Info und Update.
 - Die App gibt es auf Deutsch, Englisch, Französisch, Spanisch, Portugiesisch (Portugal und Brasilien),
   Chinesisch und Japanisch. Sie folgt der Sprache der Konsole, mit **−** wählst du selbst.

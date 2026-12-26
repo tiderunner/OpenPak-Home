@@ -620,6 +620,13 @@ static void check_join(void) {                   // before the network is used a
     g_checking = false;
 }
 
+// Where the dialogs of the main level return to.
+static Screen home(void) { return g_v.at_start ? S_START : S_MAIN; }
+static Screen under(Screen s) { Screen u = screens_under(s); return u == S_MAIN ? home() : u; }
+static void go_main(void) { g_v.at_start = false; g_v.screen = S_MAIN; }
+static void go_start(void) { g_v.at_start = true; g_v.screen = S_START; }
+static bool design_active(void) { return g_v.state != STATE_NONE && !g_v.off; }
+
 // Once after an update: what is new.
 static bool g_news;
 static void show_news(void) {
@@ -629,17 +636,18 @@ static void show_news(void) {
     show(S_ABOUT, "%s", tr(T_NEWS));
 }
 
-// After the splash (and the disclaimer the first time): the main menu, with HOME's start-up sound.
+// After the splash (and the disclaimer the first time): the two looks, with HOME's start-up sound.
 static void start_main(void) {
     g_v.splash = false;
-    g_v.screen = S_MAIN;
+    go_start();
+    g_v.start_sel = design_active() || !g_v.openpak ? START_S2 : START_STOCK;
     load_sounds();
     audio_play(SND_STARTUP);
     check_start();
-    if (g_moved) { show(S_ABOUT, "%s", tr(g_moved)); g_moved = 0; }   // once, over the main menu
+    if (g_moved) { show(S_ABOUT, "%s", tr(g_moved)); g_moved = 0; }   // once, over the start screen
     g_news = strcmp(g_seen, APP_VERSION) != 0;
     if (g_v.built_for) show(S_ABOUT, tr(T_WARN_FIRMWARE), g_v.built_for, g_v.fw);   // the news follow
-    else if (g_news && g_v.screen == S_MAIN) show_news();
+    else if (g_news && g_v.screen == S_START) show_news();
 }
 
 // ---- update: replace this NRO with the newest release and start it again ----
@@ -713,6 +721,13 @@ static bool update_self(void) {                  // true: leave the app, the new
 static bool activate(void) {                     // false = leave the app
     char d[40];
     switch (g_v.screen) {
+    case S_START:
+        refresh_state();
+        if (g_v.start_sel == START_S2) go_main();
+        else if (!g_v.openpak) show(S_ABOUT, "%s", tr(T_START_NO_OPENPAK));
+        else if (design_active()) show(S_CONFIRM_REMOVE, "%s", tr(T_CF_REMOVE));
+        else show(S_ABOUT, "%s", tr(T_START_ALREADY));
+        break;
     case S_MAIN:
         switch (g_v.sel) {
         case MAIN_INSTALL: open_parts(); break;
@@ -745,7 +760,7 @@ static bool activate(void) {                     // false = leave the app
         break;
     case S_CONFIRM_INSTALL: case S_CONFIRM_REMOVE: case S_CONFIRM_RESTORE:
         if (g_v.dsel == 1) run(g_v.screen);
-        else g_v.screen = screens_under(g_v.screen);
+        else g_v.screen = under(g_v.screen);
         break;
     case S_CONFIRM_DELETE:
         if (g_v.dsel == 1) delete_selected();
@@ -762,12 +777,12 @@ static bool activate(void) {                     // false = leave the app
         g_v.screen = S_PARTS;
         break;
     case S_ABOUT:
-        g_v.screen = S_MAIN;
+        g_v.screen = home();
         if (g_news) show_news();
         break;
     case S_LANG:
         save_lang(g_v.lsel);
-        g_v.screen = S_MAIN;
+        g_v.screen = home();
         break;
     case S_DISCLAIMER:
         if (g_v.dsel == 0) return false;             // Quit
@@ -779,7 +794,7 @@ static bool activate(void) {                     // false = leave the app
     case S_ERROR:
         if (g_v.fatal) return false;
         refresh_state();
-        g_v.screen = S_MAIN;
+        g_v.screen = home();
         break;
     default: break;
     }
@@ -788,13 +803,14 @@ static bool activate(void) {                     // false = leave the app
 
 static void back(void) {
     switch (g_v.screen) {
+    case S_MAIN: go_start(); break;
     case S_BACKUPS: case S_PARTS: g_v.screen = S_MAIN; break;
     case S_CONFIRM_INSTALL: case S_CONFIRM_REMOVE: case S_CONFIRM_RESTORE: case S_CONFIRM_DELETE: case S_CONFIRM_UPDATE:
-        g_v.screen = screens_under(g_v.screen); break;
-    case S_ERROR: if (!g_v.fatal) { refresh_state(); g_v.screen = S_MAIN; } break;
+        g_v.screen = under(g_v.screen); break;
+    case S_ERROR: if (!g_v.fatal) { refresh_state(); g_v.screen = home(); } break;
     case S_INFO: g_v.screen = S_PARTS; break;
-    case S_ABOUT: g_v.screen = S_MAIN; if (g_news) show_news(); break;
-    case S_LANG: g_v.screen = S_MAIN; break;
+    case S_ABOUT: g_v.screen = home(); if (g_news) show_news(); break;
+    case S_LANG: g_v.screen = home(); break;
     default: break;
     }
 }
@@ -851,6 +867,7 @@ int main(int argc, char *argv[]) {
     else {
         start_main();
         // "--remove" (from the Switch Patcher): open the removal question straight away.
+        if (argc > 1 && (!strcmp(argv[1], "--remove") || !strcmp(argv[1], "--install"))) go_main();
         if (argc > 1 && !strcmp(argv[1], "--remove")) show(S_CONFIRM_REMOVE, "%s", tr(T_CF_REMOVE));
         // "--install": the same for installing, with the last or default choice of parts.
         if (argc > 1 && !strcmp(argv[1], "--install")) { open_parts(); confirm_install(); }
@@ -867,7 +884,8 @@ int main(int argc, char *argv[]) {
                 touching = false;
                 int i = screens_hit(&g_v, tx, ty);
                 if (i >= 0) {
-                    if (g_v.screen == S_MAIN) g_v.sel = i;
+                    if (g_v.screen == S_START) g_v.start_sel = i;
+                    else if (g_v.screen == S_MAIN) g_v.sel = i;
                     else if (g_v.screen == S_BACKUPS) g_v.backup_sel = i;
                     else if (g_v.screen == S_PARTS) g_v.psel = i;
                     else if (g_v.screen == S_LANG) g_v.lsel = i;
@@ -887,6 +905,11 @@ int main(int argc, char *argv[]) {
                 if (to >= 0 && to < n) { *sel = to; audio_play(SND_NAVI); }
                 else if (k & (HidNpadButton_AnyDown | HidNpadButton_AnyUp)) audio_play(SND_LIMIT);  // only on the press
             }
+        }
+        if (g_v.screen == S_START && (k & (HidNpadButton_AnyLeft | HidNpadButton_AnyRight))) {
+            int to = (k & HidNpadButton_AnyRight) ? START_S2 : START_STOCK;
+            audio_play(to != g_v.start_sel ? SND_FOCUS : SND_LIMIT);
+            g_v.start_sel = to;
         }
         if (dialog && (k & HidNpadButton_AnyLeft)) { if (g_v.dsel != 0) audio_play(SND_FOCUS); else audio_play(SND_LIMIT); g_v.dsel = 0; }
         if (dialog && (k & HidNpadButton_AnyRight)) { if (g_v.dsel != 1) audio_play(SND_FOCUS); else audio_play(SND_LIMIT); g_v.dsel = 1; }
@@ -915,13 +938,13 @@ int main(int argc, char *argv[]) {
             save_report();
             k &= ~(u64)HidNpadButton_A;
         }
-        if ((k & HidNpadButton_Minus) && g_v.screen == S_MAIN && !g_v.fatal) {
+        if ((k & HidNpadButton_Minus) && (g_v.screen == S_MAIN || g_v.screen == S_START) && !g_v.fatal) {
             audio_play(SND_DECIDE);
             g_v.lsel = g_v.lang_choice;
             g_v.screen = S_LANG;
             audio_play(SND_DIALOG);
         }
-        if ((k & HidNpadButton_Y) && g_v.screen == S_MAIN && !g_v.fatal) {
+        if ((k & HidNpadButton_Y) && (g_v.screen == S_MAIN || g_v.screen == S_START) && !g_v.fatal) {
             audio_play(SND_DECIDE);
             show(S_ABOUT, "%s", tr(T_ABOUT));
             g_about = true;
@@ -934,7 +957,7 @@ int main(int argc, char *argv[]) {
             k &= ~(u64)HidNpadButton_A;
         }
         if (k & HidNpadButton_B) {
-            if (g_v.screen == S_MAIN || g_v.screen == S_DISCLAIMER || (g_v.screen == S_ERROR && g_v.fatal)) break;
+            if (g_v.screen == S_START || g_v.screen == S_DISCLAIMER || (g_v.screen == S_ERROR && g_v.fatal)) break;
             if (g_v.screen != S_RESTART) audio_play(SND_BACK);
             back();
         }

@@ -40,6 +40,7 @@ Screenshots from the console (German system language), games and profile picture
 
 Rendered on a PC, not photos.
 
+<img src="docs/screens/en-start.png" width="420" alt="Start screen">
 <img src="docs/screens/en-main.png" width="420" alt="Main menu">
 <img src="docs/screens/en-install.png" width="420" alt="Install choice">
 <img src="docs/screens/en-backups.png" width="420" alt="Backups">
@@ -47,23 +48,23 @@ Rendered on a PC, not photos.
 ## Requirements
 
 - Switch with Atmosphère, firmware **22.5.0, 23.0.1, 23.5.0 or 23.6.0**
-- [OpenPak Switch Patcher](https://github.com/openpak/switch-patcher), switched to **OpenPak**
+- For **Original Switch** and the OpenPak buttons: [OpenPak Switch Patcher](https://github.com/openpak/switch-patcher), switched to **OpenPak**. The **Switch 2 look** works without it
 
 ## Installation
 
-1. Select **OpenPak** in the OpenPak Switch Patcher.
+1. With OpenPak: select **OpenPak** in the OpenPak Switch Patcher.
 2. Copy `openpak-home.nro` from the [releases](https://github.com/tiderunner/openpak-home/releases)
    to `sdmc:/switch/OpenPak-Home/`.
-3. Start it from the homebrew menu, choose **Install design** and keep **HOME menu** checked.
+3. Start it from the homebrew menu, choose **Switch 2 look**, then **Install design** and keep **HOME menu** checked.
 4. Reboot.
 
-To remove it, choose **Remove design** in the app and reboot.
+Back to the usual HOME: choose **Original Switch** on the start screen (or **Remove design**) and reboot.
 
 ## Updates and language
 
 - **Check for update** in the main menu downloads the newest version on the Switch. At start the app asks GitHub for a newer version and shows a dot.
 - The **OpenPak icons** switch on the Install screen chooses between OpenPak and stock icons.
-- After a firmware update the app warns when OpenPak HOME has to be installed again. If HOME no longer starts at all, delete the folder on the SD card.
+- After a firmware update the app warns when OpenPak HOME has to be installed again. If HOME no longer starts at all, use the **OpenPak HOME SOS** rescue menu in hekate (under **More Configs**).
 - **Ultrahand is optional** (**Ultrahand menu** switch, off by default): the **OpenPak HOME** package with OpenPak HOME off/on, icons, backup deletion, info and update.
 - The app speaks English, German, French, Spanish, Portuguese (Portugal and Brazil), Chinese and Japanese. It follows the console language, or press **−** to choose.
 - If it shows **Reinstall needed**, OpenPak has changed since the last install.

@@ -99,6 +99,10 @@ int main(int argc, char **argv) {
         {"11-main-update", base},
         {"12-confirm-update", base},
         {"13-main-off", base},
+        {"S4-start", base},
+        {"S5-start-no-openpak", base},
+        {"S6-start-light", base},
+        {"S7-start-remove", base},
     };
     for (int i = 12; i < 18; i++) {
         shots[i].v.screen = S_PARTS; shots[i].v.parts = PARTS_LAYOUT & ~PART_BIT(PART_ALBUM) & ~PART_BIT(PART_KEYBOARD);
@@ -158,6 +162,10 @@ int main(int argc, char **argv) {
     snprintf(m_up, sizeof m_up, tr(T_UP_CONFIRM), "v1.9.0", "\xe2\x80\xa2 Ultrahand: shows the active choice\n\xe2\x80\xa2 Delete backups\n\xe2\x80\xa2 Keep only the newest 5");
     shots[31].v.screen = S_CONFIRM_UPDATE; shots[31].v.dsel = 1; shots[31].v.message = m_up;
     shots[32].v.state = STATE_SHOWN_BASIC; shots[32].v.off = true;
+    for (int i = 33; i < 37; i++) { shots[i].v.screen = S_START; shots[i].v.openpak = true; shots[i].v.state = STATE_SHOWN_BASIC; shots[i].v.start_sel = START_S2; }
+    shots[34].v.openpak = false; shots[34].v.state = STATE_SHOWN_NONE; shots[34].v.start_sel = START_STOCK;
+    shots[35].v.light = true;
+    shots[36].v.screen = S_CONFIRM_REMOVE; shots[36].v.at_start = true; shots[36].v.message = tr(T_CF_REMOVE); shots[36].v.dsel = 1;
     char path[512];
     snprintf(path, sizeof path, "mkdir -p '%s%s'", argv[2], DIR[lang]);
     if (system(path)) return 1;
