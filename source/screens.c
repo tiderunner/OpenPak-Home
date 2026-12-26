@@ -313,19 +313,21 @@ static void main_screen(const View *v, bool focus) {
 #define CARD_Y 175
 static int card_x(int i) { return 60 + i * 600; }
 
-static void miniature(const View *v, int x, int y, bool openpak) {
-    const Color grey = RGB(150, 150, 156), teal = RGB(78, 211, 196);
-    const Color icon[9] = {openpak ? teal : RGB(235, 70, 70), RGB(80, 190, 90), openpak ? teal : RGB(250, 140, 30),
-                           RGB(70, 140, 240), openpak ? RGB(240, 185, 40) : RGB(235, 70, 70), grey, grey, grey, grey};
+// A HOME menu in small: tiles, and large the three buttons the two looks differ in.
+static void miniature(const View *v, int x, int y, const ButtonIcon *icons) {
     ui_rect(x, y, 512, 288, 12, BG);
     ui_circle(x + 40, y + 34, 13, LINE);                              // profile
     ui_rect(x + 424, y + 29, 48, 10, 5, LINE);                        // clock, battery
-    for (int i = 0; i < 4; i++) ui_rect(x + 42 + i * 112, y + 82, 100, 100, 8, LINE);
-    ui_rainbow(x + 37, y + 77, 110, 110, 12, 3, phase(v));
-    ui_rect(x + 74, y + 206, 364, 48, 24, PLATE);
-    for (int i = 0; i < 9; i++) {
-        ui_circle(x + 112 + i * 36, y + 230, 11, icon[i]);
-        if (openpak && (i == 0 || i == 2)) ui_circle(x + 112 + i * 36, y + 230, 4, PLATE);     // the OpenPak rings
+    for (int i = 0; i < 4; i++) ui_rect(x + 72 + i * 96, y + 62, 80, 80, 8, LINE);
+    ui_rainbow(x + 67, y + 57, 90, 90, 12, 3, phase(v));
+    ui_rect(x + 56, y + 162, 400, 104, 52, PLATE);
+    for (int i = 0; i < BTN_COUNT; i++) {
+        int cx = x + 126 + i * 130, cy = y + 214;
+        const ButtonIcon *b = icons && icons[i].ok ? &icons[i] : NULL;
+        if (!b) { ui_circle(cx, cy, 26, LINE); continue; }
+        if (b->has_disc) ui_circle(cx, cy, 40, RGB(b->disc[0], b->disc[1], b->disc[2]));
+        int size = b->has_disc ? 56 : 62;
+        ui_mask(cx - size / 2, cy - size / 2, size, b->a, b->colour ? b->rgb : NULL, RGB(b->tint[0], b->tint[1], b->tint[2]));
     }
 }
 
@@ -339,7 +341,7 @@ static void start_screen(const View *v, bool focus) {
         bool sel = v->start_sel == i, op = i == START_OPENPAK;
         ui_rect(x, CARD_Y, CARD_W, CARD_H, 16, PLATE);
         if (sel && focus) cursor(v, x, CARD_Y, CARD_W, CARD_H, 16);
-        miniature(v, x + 24, CARD_Y + 20, op);
+        miniature(v, x + 24, CARD_Y + 20, op ? v->icons_op : v->icons_sw);
         ui_text(x + 24, 516, 28, sel ? ACCENT : FG, tr(op ? T_START_OP : T_START_SW));
         if (installed && op == v->installed_openpak) {
             int w = ui_text_width(18, tr(T_START_ACTIVE)) + 24;

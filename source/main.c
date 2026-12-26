@@ -577,6 +577,26 @@ static bool prepare(char *err, size_t n) {
     return true;
 }
 
+// The start screen's buttons: from the system's own HOME menu and the user's OpenPak install.
+static void load_buttons(void) {
+    static ButtonIcon sw[BTN_COUNT], op[BTN_COUNT];
+    uint8_t *d = NULL;
+    size_t n = 0;
+    PackTarget t = {0};
+    t.tid = 0x0100000000001000ULL;
+    snprintf(t.path, sizeof t.path, "%s", OPENPAK_HOME);
+    const char *why;
+    if (read_stock(NULL, &t, &d, &n, &why) && stock_button_icons(d, n, sw)) g_v.icons_sw = sw;
+    free(d);
+    FILE *f = fopen("sdmc:/" OPENPAK_BRAND, "rb");
+    if (!f) return;
+    fseek(f, 0, SEEK_END); long len = ftell(f); fseek(f, 0, SEEK_SET);
+    d = len > 0 && len <= 256 * 1024 ? malloc((size_t)len) : NULL;
+    if (d && fread(d, 1, (size_t)len, f) == (size_t)len && openpak_button_icons(d, (size_t)len, op)) g_v.icons_op = op;
+    free(d);
+    fclose(f);
+}
+
 // HOME's sounds: 2on1's archive when it is installed (what HOME plays), else the system's own.
 static void load_sounds(void) {
     uint8_t *d = NULL; size_t n = 0;
@@ -645,6 +665,7 @@ static void start_main(void) {
     go_start();
     bool op = design_active() ? g_v.installed_openpak : g_v.openpak && g_v.openpak_icons;
     g_v.start_sel = op ? START_OPENPAK : START_SWITCH;
+    load_buttons();
     load_sounds();
     audio_play(SND_STARTUP);
     check_start();

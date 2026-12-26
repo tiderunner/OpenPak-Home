@@ -40,7 +40,6 @@ Screenshots from the console (German system language), games and profile picture
 
 Rendered on a PC, not photos.
 
-<img src="docs/screens/en-start.png" width="420" alt="Start screen">
 <img src="docs/screens/en-main.png" width="420" alt="Main menu">
 <img src="docs/screens/en-install.png" width="420" alt="Install choice">
 <img src="docs/screens/en-backups.png" width="420" alt="Backups">
