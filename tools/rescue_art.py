@@ -1,5 +1,5 @@
 """Draw the screens of the rescue payload: python3 tools/rescue_art.py
-Writes rescue/art.h (palette + run length encoded pixels), docs/rescue.png (preview) and
+Writes rescue/art.h (palette + LZ77 packed pixels), docs/rescue.png (preview) and
 romfs/openpak_home_nobox.bmp (the icon of the hekate boot entry)."""
 import colorsys
 from PIL import Image, ImageDraw, ImageFont
@@ -71,22 +71,81 @@ def dialog(title, de, en, keys='Power: OK'):
     return im
 
 
+def varsize(x):
+    out = [x & 127]
+    while x > 127:
+        x >>= 7
+        out.insert(0, x & 127 | 128)
+    return out
+
+
+def lz77(data):
+    """Pack for the BDK's LZ_Uncompress: a marker byte, then literals or (marker, length, offset)."""
+    marker = min(range(256), key=data.count)
+    out, i, n, seen = [marker], 0, len(data), {}
+
+    def note(at):
+        if at + 4 <= n:
+            seen.setdefault(data[at:at + 4], []).append(at)
+
+    while i < n:
+        best, off = 0, 0
+        for j in reversed(seen.get(data[i:i + 4], [])[-64:]):
+            k = 0
+            while i + k < n and data[j + k] == data[i + k]:
+                k += 1
+            if k > best:
+                best, off = k, i - j
+        if best > 7:
+            out += [marker] + varsize(best) + varsize(off)
+            for at in range(i, i + best):
+                note(at)
+            i += best
+        else:
+            out += [marker, 0] if data[i] == marker else [data[i]]
+            note(i)
+            i += 1
+    return out
+
+
+def unlz77(packed):
+    marker, i, out = packed[0], 1, bytearray()
+
+    def read():
+        nonlocal i
+        x = 0
+        while True:
+            b = packed[i]
+            i += 1
+            x = x << 7 | b & 127
+            if b < 128:
+                return x
+
+    while i < len(packed):
+        c = packed[i]
+        i += 1
+        if c != marker:
+            out.append(c)
+        elif packed[i] == 0:
+            out.append(marker)
+            i += 1
+        else:
+            length, offset = read(), read()
+            for _ in range(length):
+                out.append(out[-offset])
+    return bytes(out)
+
+
 def encode(name, im):
     q = im.quantize(32, dither=Image.Dither.NONE)
     pal = q.getpalette()[:32 * 3]
     px = q.tobytes()
-    out, i = [], 0
-    while i < len(px):
-        n = 1
-        while n < 262 and i + n < len(px) and px[i + n] == px[i]:
-            n += 1
-        # one byte: colour in the low five bits, length 1-7 above; 0 = the next byte holds length - 7
-        out += [px[i] | n << 5] if n < 8 else [px[i], n - 7]
-        i += n
+    out = lz77(px)
+    assert unlz77(out) == px
     colors = ', '.join('0xFF%02X%02X%02X' % tuple(pal[j:j + 3]) for j in range(0, len(pal), 3))
     return ('#define %s_W %d\n#define %s_H %d\n' % (name.upper(), im.width, name.upper(), im.height)
             + 'static const u32 %s_pal[] = {%s};\n' % (name, colors)
-            + 'static const u8 %s_rle[] = {%s};\n' % (name, ','.join(map(str, out)))), len(out)
+            + 'static const u8 %s_lz[] = {%s};\n' % (name, ','.join(map(str, out)))), len(out)
 
 
 screens = {

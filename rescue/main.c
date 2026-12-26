@@ -11,6 +11,7 @@
  */
 #include <string.h>
 #include <bdk.h>
+#include <libs/compr/lz.h>
 #include "art.h"
 #include "disable.h"
 
@@ -34,32 +35,22 @@ static const u16 card_x[ITEM_COUNT] = {130, 500, 870};
 static const u16 card_y = 230;
 
 static u32 *fb;
+static u32 background;
 
 // The panel is portrait (720x1280), the console is held in landscape.
 static inline void px(u32 x, u32 y, u32 color) { fb[(SCREEN_W - 1 - x) * SCREEN_H + y] = color; }
 
-static void image(const u8 *rle, u32 len, const u32 *pal, u32 w, u32 x0, u32 y0)
-{
-	u32 x = 0, y = 0;
-	for (u32 i = 0; i < len; i++)
-	{
-		u32 color = pal[rle[i] & 31], n = rle[i] >> 5;
-		if (!n)
-			n = rle[++i] + 7;
+static u8 *pixels; // Room for one unpacked picture.
 
-		while (n--)
-		{
-			px(x0 + x, y0 + y, color);
-			if (++x == w)
-			{
-				x = 0;
-				y++;
-			}
-		}
-	}
+static void image(const u8 *lz, u32 len, const u32 *pal, u32 w, u32 h, u32 x0, u32 y0)
+{
+	LZ_Uncompress(lz, pixels, len);
+	for (u32 y = 0; y < h; y++)
+		for (u32 x = 0; x < w; x++)
+			px(x0 + x, y0 + y, pal[pixels[y * w + x]]);
 }
 
-#define IMAGE(name, constant, x, y) image(name##_rle, sizeof(name##_rle), name##_pal, constant##_W, x, y)
+#define IMAGE(name, constant, x, y) image(name##_lz, sizeof(name##_lz), name##_pal, constant##_W, constant##_H, x, y)
 
 // Six colour steps around the wheel, without floating point.
 static u32 wheel(u32 pos)
@@ -85,7 +76,7 @@ static void ring(u32 item, bool on)
 		u32 x0 = card_x[item] - o, y0 = card_y - o, side = CARD - 1 + 2 * o;
 		for (u32 k = 0; k <= side; k++)
 		{
-			u32 bg = main_screen_pal[main_screen_rle[0] & 31];
+			u32 bg = background;
 			px(x0 + k, y0,        on ? wheel(k) : bg);
 			px(x0 + k, y0 + side, on ? wheel(k + side) : bg);
 			px(x0,        y0 + k, on ? wheel(k) : bg);
@@ -97,6 +88,7 @@ static void ring(u32 item, bool on)
 static void draw_menu(u32 sel)
 {
 	IMAGE(main_screen, MAIN_SCREEN, 0, 0);
+	background = main_screen_pal[pixels[0]];
 	ring(sel, true);
 }
 
@@ -212,6 +204,8 @@ void ipl_main()
 	fb = display_init_window_a_pitch();
 	gfx_init_ctxt(fb, SCREEN_H, SCREEN_W, SCREEN_H);
 	gfx_con_init();
+
+	pixels = malloc(SCREEN_W * SCREEN_H);
 
 	u32 sel = ITEM_DISABLE;
 	draw_menu(sel);
