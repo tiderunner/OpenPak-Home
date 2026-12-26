@@ -154,6 +154,7 @@ static void load_lang(void) {
                 if (!strncmp(line, "lang ", 5) && !strncmp(line + 5, LANG_CODE[l], 2)) g_v.lang_choice = l + 1;
             if (!strncmp(line, "ultrahand on", 12)) g_v.uh_menu = true;
             if (!strncmp(line, "keep 5", 6)) g_v.keep5 = true;
+            if (!strncmp(line, "look chosen", 11)) g_v.chosen = true;
             if (!strncmp(line, "icons stock", 11)) g_v.openpak_icons = false;
             if (!strncmp(line, "seen ", 5)) snprintf(g_seen, sizeof g_seen, "%.*s", (int)strcspn(line + 5, "\r\n"), line + 5);
             if (!strncmp(line, "agreed ", 7)) g_agreed = atoi(line + 7);
@@ -254,7 +255,7 @@ static void settle_self(void) {
 
 // Only what differs from the defaults is written; nothing to write, no file (and no empty folder).
 static void save_settings(void) {
-    if (!g_v.lang_choice && !g_agreed && g_v.openpak_icons && !g_v.uh_menu && !g_v.keep5) { remove(SETTINGS); rmdir(DATA); return; }
+    if (!g_v.lang_choice && !g_agreed && g_v.openpak_icons && !g_v.uh_menu && !g_v.keep5 && !g_v.chosen) { remove(SETTINGS); rmdir(DATA); return; }
     mkdir("sdmc:/switch", 0777);
     mkdir(DATA, 0777);
     FILE *f = fopen(SETTINGS, "w");
@@ -263,6 +264,7 @@ static void save_settings(void) {
     if (!g_v.openpak_icons) fprintf(f, "icons stock\n");
     if (g_v.uh_menu) fprintf(f, "ultrahand on\n");
     if (g_v.keep5) fprintf(f, "keep 5\n");
+    if (g_v.chosen) fprintf(f, "look chosen\n");
     if (g_agreed) fprintf(f, "agreed %d\n", g_agreed);
     if (g_seen[0]) fprintf(f, "seen %s\n", g_seen);
     fclose(f);
@@ -662,7 +664,7 @@ static void show_news(void) {
 // After the splash (and the disclaimer the first time): which buttons, with HOME's start-up sound.
 static void start_main(void) {
     g_v.splash = false;
-    go_start();
+    if (g_v.chosen) go_main(); else go_start();          // the question comes once
     bool op = design_active() ? g_v.installed_openpak : g_v.openpak && g_v.openpak_icons;
     g_v.start_sel = op ? START_OPENPAK : START_SWITCH;
     load_buttons();
@@ -672,7 +674,7 @@ static void start_main(void) {
     if (g_moved) { show(S_ABOUT, "%s", tr(g_moved)); g_moved = 0; }   // once, over the start screen
     g_news = strcmp(g_seen, APP_VERSION) != 0;
     if (g_v.built_for) show(S_ABOUT, tr(T_WARN_FIRMWARE), g_v.built_for, g_v.fw);   // the news follow
-    else if (g_news && g_v.screen == S_START) show_news();
+    else if (g_news && g_v.screen == home()) show_news();
 }
 
 // ---- update: replace this NRO with the newest release and start it again ----
@@ -749,11 +751,10 @@ static bool activate(void) {                     // false = leave the app
     case S_START:
         refresh_state();
         if (g_v.start_sel == START_OPENPAK && !g_v.openpak) { show(S_ABOUT, "%s", tr(T_START_NO_OPENPAK)); break; }
-        if (g_v.openpak) {                       // without OpenPak there is nothing to choose
-            g_v.openpak_icons = g_v.start_sel == START_OPENPAK;
-            save_settings();
-            refresh_state();
-        }
+        g_v.openpak_icons = g_v.start_sel == START_OPENPAK;
+        g_v.chosen = true;
+        save_settings();
+        refresh_state();
         go_main();
         g_v.sel = MAIN_INSTALL;
         break;
@@ -832,7 +833,12 @@ static bool activate(void) {                     // false = leave the app
 
 static void back(void) {
     switch (g_v.screen) {
-    case S_MAIN: go_start(); break;
+    case S_MAIN:                                        // back to the choice, on what is set now
+        refresh_state();
+        g_v.start_sel = g_v.openpak && g_v.openpak_icons ? START_OPENPAK : START_SWITCH;
+        go_start();
+        break;
+    case S_START: go_main(); break;                     // only reached once chosen
     case S_BACKUPS: case S_PARTS: g_v.screen = S_MAIN; break;
     case S_CONFIRM_INSTALL: case S_CONFIRM_REMOVE: case S_CONFIRM_RESTORE: case S_CONFIRM_DELETE: case S_CONFIRM_UPDATE:
         g_v.screen = under(g_v.screen); break;
@@ -986,7 +992,7 @@ int main(int argc, char *argv[]) {
             k &= ~(u64)HidNpadButton_A;
         }
         if (k & HidNpadButton_B) {
-            if (g_v.screen == S_START || g_v.screen == S_DISCLAIMER || (g_v.screen == S_ERROR && g_v.fatal)) break;
+            if ((g_v.screen == S_START && !g_v.chosen) || g_v.screen == S_DISCLAIMER || (g_v.screen == S_ERROR && g_v.fatal)) break;
             if (g_v.screen != S_RESTART) audio_play(SND_BACK);
             back();
         }

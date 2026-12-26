@@ -390,8 +390,9 @@ static void start_screen(const View *v, bool focus) {
     }
     char left[64];
     snprintf(left, sizeof left, "%s \xc2\xb7 v" APP_VERSION, tr(T_APP));
-    Hint h[] = {{'-', tr(T_HINT_LANGUAGE)}, {'Y', tr(T_HINT_ABOUT)}, {'A', tr(T_HINT_CHOOSE)}, {'+', tr(T_HINT_EXIT)}};
-    footer(h, 4, left);
+    Hint h[] = {{'-', tr(T_HINT_LANGUAGE)}, {'Y', tr(T_HINT_ABOUT)}, {'A', tr(T_HINT_CHOOSE)}, {'B', tr(T_HINT_BACK)}, {'+', tr(T_HINT_EXIT)}};
+    if (!v->chosen) h[3] = h[4];                          // nothing to go back to the first time
+    footer(h, v->chosen ? 5 : 4, left);
 }
 
 static void backups_screen(const View *v, bool focus) {

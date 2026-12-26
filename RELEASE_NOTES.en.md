@@ -3,6 +3,7 @@
 - The project page no longer shows screenshots of the console UI and has a **Legal** section
 - **New start screen:** choose the Switch 2 look with **OpenPak buttons** (needs OpenPak) or with the usual **Switch buttons** (as in 2on1 by natsumecy, works without OpenPak)
 - With Switch buttons only the icons change, OpenPak keeps working behind them
+- You are asked only once, after that the app opens on the main menu
 - If your choice differs from the installed design, the app shows **Reinstall needed**
 - **B** in the main menu takes you back to the choice
 - **New languages:** French, Spanish, Portuguese (Portugal) and Portuguese (Brazil). French is based on natsumecy's translation

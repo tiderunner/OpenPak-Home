@@ -29,6 +29,7 @@ typedef struct {
     int sel;                         // main menu item
     int start_sel;                   // START_*
     bool at_start;                   // dialogs of the main level sit on the start screen
+    bool chosen;                     // the buttons were chosen once: the app opens on the main menu
     int backup_sel, nbackups;
     const char (*backups)[32];       // "YYYYMMDD-HHMMSS", newest first
     const char (*backup_fw)[16];     // system version each backup was made on ("" = not recorded)
