@@ -287,91 +287,10 @@ static int draw_hub(uint8_t *bntx, size_t n, const uint8_t *src, const uint8_t b
     return ok ? HUB_COLOUR : 0;
 }
 
-static bool brand_ok(const uint8_t *brand, size_t n) {
-    return brand && n >= MIN_BRAND_SIZE && n <= MAX_BRAND_SIZE && !memcmp(brand, "OPQB", 4) && rd32le(brand + 4) >= 3 &&
-           crc32(0, brand + 16, n - 16) == rd32le(brand + 12);
-}
-
-bool openpak_button_icons(const uint8_t *brand, size_t n, ButtonIcon out[BTN_COUNT]) {
-    memset(out, 0, BTN_COUNT * sizeof *out);
-    if (!brand_ok(brand, n)) return false;
-    uint32_t flags = rd32le(brand + 8);
-    bool colors = (flags & HAS_COLORS) && n >= COLORS_END;
-    const uint8_t *bg = colors ? brand + BG_OFF : DEF_BG, *fx = colors ? brand + FX_OFF : DEF_FX;
-    Icon ic;
-    if (flags & HAS_HUB) {
-        ButtonIcon *b = &out[BTN_ONLINE];
-        read_hub(brand + HUB_OFF, bg, &ic);
-        memcpy(b->a, ic.a, sizeof b->a);
-        memcpy(b->rgb, ic.rgb, sizeof b->rgb);
-        memcpy(b->disc, bg, 3);
-        b->ok = b->colour = b->has_disc = true;
-    }
-    if (flags & HAS_SHOP) {
-        ButtonIcon *b = &out[BTN_SHOP];
-        read_shop(brand + SHOP_OFF, &ic);
-        memcpy(b->a, ic.a, sizeof b->a);
-        memcpy(b->tint, fx, 3);
-        b->ok = true;
-    }
-    if ((flags & HAS_STAR) && n >= STAR_END) {
-        ButtonIcon *b = &out[BTN_SHARE];
-        read_star(brand + STAR_OFF, &ic);
-        for (int y = 0; y < 32; y++) memcpy(b->a + (y + 4) * 40, ic.a + y * 40, 40);     // 32 rows, centred
-        memcpy(b->tint, brand + STAR_FG_OFF, 3);
-        b->ok = true;
-    }
-    return true;
-}
-
-// A BC4 texture of at most 40 x 40 as a plane of its own size.
-static bool read_bc4(const uint8_t *bntx, size_t n, const char *name, uint32_t w, uint32_t h, uint8_t *out) {
-    Tex t;
-    if (!tex_find(bntx, n, name, &t) || (t.fmt >> 8) != FMT_BC4 || t.w != w || t.h != h ||
-        t.data > n || t.size > n - t.data) return false;
-    uint32_t wb = w / 4, hb = h / 4, bh = t.bh;
-    while (bh > 1 && (bh / 2) * 8 >= hb) bh /= 2;
-    uint8_t lin[10 * 10 * 8];
-    deswizzle(bntx + t.data, t.size, lin, wb, hb, 8, bh);
-    bc4_decode_image(lin, w, h, out);
-    return true;
-}
-
-bool stock_button_icons(const uint8_t *szs, size_t szs_n, ButtonIcon out[BTN_COUNT]) {
-    static const uint8_t RED[3] = {0xe6, 0x00, 0x12}, BAG[3] = {0xe8, 0x50, 0x38}, SHARE[3] = {0x22, 0xb0, 0xb0};
-    memset(out, 0, BTN_COUNT * sizeof *out);
-    if (szs_n < 16 || memcmp(szs, "Yaz0", 4)) return false;
-    Buf raw = {0};
-    Sarc s = {0};
-    bool ok = yaz0_decompress(szs, szs_n, &raw) && sarc_open(&s, raw.p, raw.n);
-    int k = ok ? sarc_find(&s, "timg/__Combined.bntx") : -1;
-    ok = k >= 0;
-    if (ok) {
-        const uint8_t *bntx = raw.p + s.e[k].start;
-        size_t n = s.e[k].end - s.e[k].start;
-        uint8_t half[20 * 40];
-        ButtonIcon *b = &out[BTN_ONLINE];
-        if ((b->ok = read_bc4(bntx, n, "RdtIcoLR_00^s", 40, 40, b->a))) {
-            memset(b->tint, 0xff, 3);
-            memcpy(b->disc, RED, 3);
-            b->has_disc = true;
-        }
-        for (int i = BTN_SHOP; i <= BTN_SHARE; i++) {       // left halves, mirrored
-            b = &out[i];
-            int h = i == BTN_SHOP ? 40 : 32, top = (40 - h) / 2;
-            if (!(b->ok = read_bc4(bntx, n, i == BTN_SHOP ? "RdtIcoShop^s" : "RdtIcoHomeSplayFrame^s", 20, h, half))) continue;
-            for (int y = 0; y < h; y++)
-                for (int x = 0; x < 20; x++) b->a[(y + top) * 40 + x] = b->a[(y + top) * 40 + 39 - x] = half[y * 20 + x];
-            memcpy(b->tint, i == BTN_SHOP ? BAG : SHARE, 3);
-        }
-    }
-    sarc_close(&s);
-    buf_free(&raw);
-    return ok;
-}
-
 bool openpak_brand_home(const uint8_t *brand, size_t brand_n, uint8_t **szs, size_t *szs_n) {
-    if (!brand_ok(brand, brand_n)) return false;
+    if (!brand || brand_n < MIN_BRAND_SIZE || brand_n > MAX_BRAND_SIZE ||
+        memcmp(brand, "OPQB", 4) || rd32le(brand + 4) < 3 ||
+        crc32(0, brand + 16, brand_n - 16) != rd32le(brand + 12)) return false;
     uint32_t flags = rd32le(brand + 8);
     const uint8_t *bg = (flags & HAS_COLORS) && brand_n >= COLORS_END ? brand + BG_OFF : DEF_BG;
     const uint8_t *fx = (flags & HAS_COLORS) && brand_n >= COLORS_END ? brand + FX_OFF : DEF_FX;

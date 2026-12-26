@@ -31,8 +31,8 @@ void ui_rainbow(int x, int y, int w, int h, int r, int t, float phase);    // su
 void ui_hline(int x, int y, int w, int t, Color c, int fade);              // fade: px of soft ends
 void ui_vline(int x, int y, int h, int t, Color c);
 void ui_circle(float cx, float cy, float r, Color c);
-// A 40x40 alpha mask scaled to size x size at (x, y), in colour c or in its own colours rgb[3][1600].
-void ui_mask(int x, int y, int size, const uint8_t *a, const uint8_t (*rgb)[1600], Color c);
+// An RGB picture (3 bytes a pixel) at its own size, with corners of radius r.
+void ui_image(int x, int y, int w, int h, int r, const uint8_t *rgb);
 
 void ui_text(int x, int y, int size, Color c, const char *s);              // y = baseline
 int ui_text_width(int size, const char *s);

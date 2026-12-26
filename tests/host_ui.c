@@ -52,6 +52,16 @@ int main(int argc, char **argv) {
     if (zh) ui_font_zh(zh);
     if (i18n_missing()) { printf("%d texts missing\n", i18n_missing()); return 1; }
     ui_target(px, UI_W);
+    static uint8_t art[2][START_W * START_H * 3];
+    for (int i = 0; i < 2; i++) {                          // run from the repository root
+        static unsigned char z[1 << 20];
+        FILE *f = fopen(i ? "romfs/start_switch.rgb.z" : "romfs/start_openpak.rgb.z", "rb");
+        if (!f) { puts("romfs/start_*.rgb.z?"); return 1; }
+        size_t n = fread(z, 1, sizeof z, f);
+        fclose(f);
+        uLongf len = sizeof art[i];
+        if (uncompress(art[i], &len, z, n) != Z_OK) return 1;
+    }
     static const char backups[3][32] = {"20261205-031544", "20261205-020207", "20261204-231010"};
     static const char backup_fw[3][16] = {"23.5.0", "23.1.0", ""};
     static Ns2Report ok, bad;
@@ -64,7 +74,7 @@ int main(int argc, char **argv) {
     i18n_set((Lang)lang);
     ui_font_zh_first(lang == LANG_ZH);
     View base = {.screen = S_MAIN, .fw = "23.5.0", .fw_ok = true, .state = STATE_SHOWN_OTHER,
-                 .nbackups = 3, .backups = backups, .backup_fw = backup_fw, .frame = 70, .lang_system = lang};
+                 .nbackups = 3, .backups = backups, .backup_fw = backup_fw, .frame = 70, .lang_system = lang, .start_img = {art[0], art[1]}};
     struct { const char *name; View v; } shots[] = {
         {"1-main", base},
         {"2-main-restore", base},

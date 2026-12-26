@@ -40,6 +40,7 @@ Screenshots von der Konsole, Spiele und Profilbild unkenntlich gemacht.
 
 Am PC gerendert, keine Fotos.
 
+<img src="docs/screens/de-start.png" width="420" alt="Startbildschirm">
 <img src="docs/screens/de-main.png" width="420" alt="Hauptmenü">
 <img src="docs/screens/de-install.png" width="420" alt="Auswahl">
 <img src="docs/screens/de-backups.png" width="420" alt="Backups">
