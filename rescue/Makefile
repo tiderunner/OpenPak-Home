@@ -14,7 +14,7 @@ BL := $(HEKATE)/bootloader
 
 VPATH := . $(BDK) $(BL) $(BL)/gfx $(BL)/libs/fatfs $(wildcard $(BDK)/*/) $(wildcard $(BDK)/*/*/)
 
-OBJS := start exception_handlers main heap gfx \
+OBJS := start exception_handlers main disable heap gfx \
 	bpmp ccplex clock di i2c irq timer mc sdram minerva smmu \
 	gpio pinmux pmc se tsec uart fuse kfuse \
 	sdmmc sdmmc_driver emmc sd bq24193 max17050 max7762x max77620-rtc hw_init \
@@ -45,7 +45,7 @@ $(BUILD)/%.o: %.c | $(BUILD)
 $(BUILD)/%.o: %.S | $(BUILD)
 	$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
-$(BUILD)/main.o: art.h
+$(BUILD)/main.o: art.h disable.h
 
 $(BUILD):
 	mkdir -p $(BUILD)

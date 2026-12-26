@@ -281,6 +281,7 @@ static void refresh_state(void) {
     g_v.uh = !stat("sdmc:/config/ultrahand", &st);
     g_v.state = install_state(&e, &g_pack);
     installed_system(&e, g_built, sizeof g_built);
+    if (g_v.state != STATE_NONE) rescue_list("sdmc:", g_pack.managed, g_pack.nmanaged, g_built);
     g_v.off = g_v.state == STATE_BASIC && installed_off(&e);
     g_v.built_for = !g_v.off && g_v.state == STATE_BASIC && g_built[0] && strcmp(g_built, g_fw) ? g_built : NULL;
     g_v.reinstall = !g_v.off && g_v.state == STATE_BASIC && (g_v.built_for || openpak_changed(&e));

@@ -1,7 +1,9 @@
-# OpenPak HOME rescue (test version)
+# OpenPak HOME rescue
 
 A payload of its own for the case that the HOME menu no longer starts after a firmware update.
-**This test version only shows its menu and changes nothing on the SD card.**
+**Disable design** moves the app's files from `atmosphere/contents` into a new backup under
+`switch/OpenPak-Home/backups/`. The app can load it again. The app lists these files in
+`switch/OpenPak-Home/rescue.txt`. Other mods are left alone.
 
 ![Menu](../docs/rescue.png)
 
@@ -15,7 +17,7 @@ On start the app puts everything in place itself (if there is a `bootloader` fol
 
 Then in hekate: **Launch → More Configs → OpenPak HOME Rettung**.
 
-Controls: select with volume, confirm with power (touch is off for now).
+Controls: select with volume, confirm with power (no touch).
 The console powers off after three minutes without input. "Back to hekate" starts `bootloader/update.bin`.
 
 ## Licence

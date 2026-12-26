@@ -1,6 +1,6 @@
 /*
- * OpenPak HOME rescue payload, test version.
- * It only shows its menu: nothing on the SD card is changed.
+ * OpenPak HOME rescue payload.
+ * "Disable design" moves the app's files into a backup the app can load again.
  *
  * Start-up and payload launching follow hekate's bootloader/main.c:
  * Copyright (c) 2018 naehrwert, Copyright (c) 2018-2026 CTCaer
@@ -12,6 +12,7 @@
 #include <string.h>
 #include <bdk.h>
 #include "art.h"
+#include "disable.h"
 
 extern void pivot_stack(u32 stack_top);
 
@@ -158,8 +159,45 @@ static void back_to_hekate(void)
 	(*payload)();
 }
 
-static void show_dialog_test(void)     { IMAGE(dlg_test, DLG_TEST, (SCREEN_W - DLG_TEST_W) / 2, 220); }
-static void show_dialog_nohekate(void) { IMAGE(dlg_nohekate, DLG_NOHEKATE, (SCREEN_W - DLG_NOHEKATE_W) / 2, 220); }
+#define SHOW(name, constant) IMAGE(name, constant, (SCREEN_W - constant##_W) / 2, 220)
+
+static u8 wait_button(void)
+{
+	u8 btn = next_press();
+	if (!btn)
+		power_off();
+
+	return btn;
+}
+
+// Ask, then move the files. Power says yes, a volume button says no.
+static void disable_design(void)
+{
+	SHOW(dlg_ask, DLG_ASK);
+	if (!(wait_button() & BTN_POWER))
+		return;
+
+	char now[32];
+	rtc_time_t time;
+	max77620_rtc_prep_read();
+	msleep(20);
+	max77620_rtc_get_time(&time);
+	s_printf(now, "%04d%02d%02d-%02d%02d%02d", time.year, time.month, time.day, time.hour, time.min, time.sec);
+
+	SHOW(dlg_work, DLG_WORK);
+	off_result_t res = sd_mount() ? OFF_FAILED : design_off(now);
+	sd_end(); // Write everything out before the power can be cut.
+
+	if (res == OFF_DONE)
+		SHOW(dlg_done, DLG_DONE);
+	else if (res == OFF_NOTHING)
+		SHOW(dlg_nothing, DLG_NOTHING);
+	else
+		SHOW(dlg_failed, DLG_FAILED);
+
+	while (!(wait_button() & BTN_POWER))
+		;
+}
 
 void ipl_main()
 {
@@ -202,17 +240,13 @@ void ipl_main()
 			if (sel == ITEM_HEKATE)
 			{
 				back_to_hekate();
-				show_dialog_nohekate();
+				SHOW(dlg_nohekate, DLG_NOHEKATE);
+				while (!(wait_button() & BTN_POWER))
+					;
 			}
 			else
-				show_dialog_test();
+				disable_design();
 
-			do
-			{
-				btn = next_press();
-				if (!btn)
-					power_off();
-			} while (!(btn & BTN_POWER));
 			draw_menu(sel);
 		}
 	}

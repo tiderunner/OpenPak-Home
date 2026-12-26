@@ -56,18 +56,18 @@ def main_screen():
     d.line([30, 646, W - 30, 646], fill=LINE, width=1)
     foot = 'Lautstärke / Volume: wählen · select      Power: OK'
     d.text((W - 56 - d.textlength(foot, font=font(22)), 668), foot, font=font(22), fill=FG)
-    d.text((56, 668), 'Testversion 7', font=font(22), fill=SUB)
+    d.text((56, 668), 'Testversion 8', font=font(22), fill=SUB)
     return im
 
 
-def dialog(title, de, en):
+def dialog(title, de, en, keys='Power: OK'):
     im = Image.new('RGB', (760, 280), DIALOG)
     d = ImageDraw.Draw(im)
     d.rectangle([0, 0, 759, 279], outline=LINE, width=2)
     center(d, 380, 40, title, font(32, True), FG)
     center(d, 380, 112, de, font(24), FG)
     center(d, 380, 150, en, font(20), SUB)
-    center(d, 380, 222, 'Power: OK', font(24, True), ACCENT)
+    center(d, 380, 222, keys, font(24, True), ACCENT)
     return im
 
 
@@ -91,7 +91,12 @@ def encode(name, im):
 
 screens = {
     'main_screen': main_screen(),
-    'dlg_test': dialog('Testversion', 'Es wurde nichts verändert.', 'Test version: nothing was changed.'),
+    'dlg_ask': dialog('Design abschalten?', 'Die Dateien werden in ein Backup verschoben.', 'The files are moved into a backup.',
+                      'Power: Ja / Yes      Lautstärke / Volume: Nein / No'),
+    'dlg_work': dialog('Bitte warten ...', 'Nicht ausschalten.', 'Do not power off.', ''),
+    'dlg_done': dialog('Design abgeschaltet', 'Die App kann das Backup wieder laden.', 'The app can load the backup again.'),
+    'dlg_nothing': dialog('Nichts abzuschalten', 'Keine Design-Dateien gefunden. App einmal öffnen.', 'No design files found. Open the app once.'),
+    'dlg_failed': dialog('Nicht alles verschoben', 'SD-Karte am PC prüfen.', 'Not everything was moved. Check the SD card.'),
     'dlg_nohekate': dialog('hekate nicht gefunden', 'bootloader/update.bin fehlt. Bitte ausschalten.',
                            'update.bin is missing. Please power off.'),
 }

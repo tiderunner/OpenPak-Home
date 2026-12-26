@@ -68,3 +68,30 @@ void rescue_install(const char *root, const char *rom) {
     put_from(root, ICON, rom, "openpak_home_nobox.bmp");
     put(root, ENTRY, ENTRY_TEXT, sizeof ENTRY_TEXT - 1);
 }
+
+void rescue_list(const char *root, char (*managed)[160], uint32_t n, const char *system) {
+    char path[512];
+    snprintf(path, sizeof path, "%s/switch/OpenPak-Home/rescue.txt", root);
+    size_t old_len = 0;
+    char *old = read_all(path, &old_len);
+    char *out = malloc(64 + old_len + 1 + (size_t)n * 161);
+    if (!out) { free(old); return; }
+    size_t len = 0;
+    if (system[0]) len += (size_t)snprintf(out, 64, "system %.40s\n", system);
+    for (uint32_t i = 0; i < n; i++) len += (size_t)snprintf(out + len, 162, "%.159s\n", managed[i]);
+    for (size_t at = 0; at < old_len;) {                 // keep what only the old list knows
+        size_t l = 0;
+        while (at + l < old_len && old[at + l] != '\n') l++;
+        bool known = !l || l > 159 || !strncmp(old + at, "system ", l < 7 ? l : 7);
+        for (uint32_t i = 0; !known && i < n; i++) known = strlen(managed[i]) == l && !memcmp(managed[i], old + at, l);
+        if (!known) {
+            memcpy(out + len, old + at, l);
+            len += l;
+            out[len++] = '\n';
+        }
+        at += l + 1;
+    }
+    free(old);
+    put(root, "switch/OpenPak-Home/rescue.txt", out, len);
+    free(out);
+}
