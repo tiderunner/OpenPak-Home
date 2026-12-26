@@ -128,8 +128,8 @@ static void status_rows(const View *v, int y) {
     char fw[64], nb[16];
     snprintf(fw, sizeof fw, "%s%s", v->fw ? v->fw : "?", v->fw_ok ? "" : tr(T_ST_UNTESTED));
     snprintf(nb, sizeof nb, "%d", v->nbackups);
-    const char *vals[3] = {fw, v->off ? tr(T_ST_OFF) : v->reinstall ? tr(T_ST_REINSTALL) : STATE[v->state], nb};
-    Color cols[3] = {v->fw_ok ? SUB : WARN, v->reinstall || v->off ? WARN : v->state ? ACCENT : SUB, SUB};
+    const char *vals[3] = {fw, v->off ? tr(T_ST_OFF) : v->reinstall || v->icons_differ ? tr(T_ST_REINSTALL) : STATE[v->state], nb};
+    Color cols[3] = {v->fw_ok ? SUB : WARN, v->reinstall || v->icons_differ || v->off ? WARN : v->state ? ACCENT : SUB, SUB};
     ui_rect(PANE_X, y, PANE_R - PANE_X, 3 * 58, 14, PLATE);
     for (int i = 0; i < 3; i++) {
         int ry = y + i * 58;
@@ -288,7 +288,7 @@ static void main_screen(const View *v, bool focus) {
     if (v->update) ui_circle(LIST_X + LIST_W - 30, row_y(MAIN_UPDATE) + ROW_H / 2, 7, ACCENT);
     ui_vline(RULE_X, HEAD_Y + 18, FOOT_Y - HEAD_Y - 36, 1, LINE);
     ui_text(PANE_X, 152, 30, FG, tr(MAIN_ITEMS[item]));
-    const char *help = tr(item == MAIN_INSTALL && v->reinstall ? T_HELP_REINSTALL : MAIN_HELP[item]);
+    const char *help = tr(item == MAIN_INSTALL && v->reinstall ? T_HELP_REINSTALL : item == MAIN_INSTALL && v->icons_differ ? T_HELP_ICONS : MAIN_HELP[item]);
     char found[160], old[400];
     if (item == MAIN_INSTALL && v->built_for) {
         snprintf(old, sizeof old, tr(T_HELP_FIRMWARE), v->built_for, v->fw);
@@ -307,56 +307,49 @@ static void main_screen(const View *v, bool focus) {
     footer(h, 5, left);
 }
 
-// ---- start screen: the two looks, each with a small drawing of its HOME menu ----
+// ---- start screen: the successor look with OpenPak's or the Switch's buttons, each drawn small ----
 #define CARD_W 560
 #define CARD_H 455
 #define CARD_Y 175
 static int card_x(int i) { return 60 + i * 600; }
 
-static void miniature(const View *v, int x, int y, bool s2) {
-    static const Color ICON[9] = {RGB(78, 211, 196), RGB(80, 190, 90), RGB(230, 110, 90), RGB(70, 140, 240), RGB(240, 185, 40),
-                                  RGB(150, 150, 156), RGB(150, 150, 156), RGB(150, 150, 156), RGB(150, 150, 156)};
+static void miniature(const View *v, int x, int y, bool openpak) {
+    const Color grey = RGB(150, 150, 156), teal = RGB(78, 211, 196);
+    const Color icon[9] = {openpak ? teal : RGB(235, 70, 70), RGB(80, 190, 90), openpak ? teal : RGB(250, 140, 30),
+                           RGB(70, 140, 240), openpak ? RGB(240, 185, 40) : RGB(235, 70, 70), grey, grey, grey, grey};
     ui_rect(x, y, 512, 288, 12, BG);
     ui_circle(x + 40, y + 34, 13, LINE);                              // profile
     ui_rect(x + 424, y + 29, 48, 10, 5, LINE);                        // clock, battery
-    for (int i = 0; i < 4; i++) ui_rect(x + 42 + i * 112, y + 82, 100, 100, s2 ? 8 : 2, i == 1 ? RGB(22, 52, 70) : LINE);
-    ui_circle(x + 204, y + 132, 28, ICON[0]);
-    ui_circle(x + 204, y + 132, 12, RGB(22, 52, 70));
-    if (s2) {
-        ui_rainbow(x + 37, y + 77, 110, 110, 12, 3, phase(v));
-        ui_rect(x + 86, y + 208, 340, 42, 21, PLATE);
-        for (int i = 0; i < 9; i++) ui_rect(x + 108 + i * 34, y + 221, 16, 16, 4, ICON[i]);
-    } else {
-        ui_frame(x + 38, y + 78, 108, 108, 3, 3, ACCENT);
-        for (int i = 0; i < 9; i++) {
-            ui_circle(x + 112 + i * 36, y + 229, 15, PLATE);
-            ui_circle(x + 112 + i * 36, y + 229, 7, ICON[i]);
-        }
-        ui_hline(x + 16, y + 262, 480, 1, LINE, 0);
+    for (int i = 0; i < 4; i++) ui_rect(x + 42 + i * 112, y + 82, 100, 100, 8, LINE);
+    ui_rainbow(x + 37, y + 77, 110, 110, 12, 3, phase(v));
+    ui_rect(x + 74, y + 206, 364, 48, 24, PLATE);
+    for (int i = 0; i < 9; i++) {
+        ui_circle(x + 112 + i * 36, y + 230, 11, icon[i]);
+        if (openpak && (i == 0 || i == 2)) ui_circle(x + 112 + i * 36, y + 230, 4, PLATE);     // the OpenPak rings
     }
 }
 
 static void start_screen(const View *v, bool focus) {
     header(tr(T_APP));
     ui_text_center(UI_W / 2, 146, 30, FG, tr(T_START_TITLE));
-    bool active_s2 = v->state != STATE_SHOWN_NONE && !v->off;
+    bool installed = v->state != STATE_SHOWN_NONE && !v->off;
     static char buf[512];
     for (int i = 0; i < 2; i++) {
         int x = card_x(i);
-        bool sel = v->start_sel == i, s2 = i == START_S2;
+        bool sel = v->start_sel == i, op = i == START_OPENPAK;
         ui_rect(x, CARD_Y, CARD_W, CARD_H, 16, PLATE);
         if (sel && focus) cursor(v, x, CARD_Y, CARD_W, CARD_H, 16);
-        miniature(v, x + 24, CARD_Y + 20, s2);
-        ui_text(x + 24, 516, 28, sel ? ACCENT : FG, tr(s2 ? T_START_S2 : T_START_STOCK));
-        if (s2 == active_s2) {
+        miniature(v, x + 24, CARD_Y + 20, op);
+        ui_text(x + 24, 516, 28, sel ? ACCENT : FG, tr(op ? T_START_OP : T_START_SW));
+        if (installed && op == v->installed_openpak) {
             int w = ui_text_width(18, tr(T_START_ACTIVE)) + 24;
             ui_rect(x + CARD_W - 24 - w, 492, w, 30, 15, LINE);
             ui_text(x + CARD_W - 12 - w, 513, 18, FG, tr(T_START_ACTIVE));
         }
-        wrap_even(tr(s2 ? T_START_S2_DESC : T_START_STOCK_DESC), 20, CARD_W - 48, buf, sizeof buf);
+        wrap_even(tr(op ? T_START_OP_DESC : T_START_SW_DESC), 20, CARD_W - 48, buf, sizeof buf);
         paragraph(x + 24, 550, 20, 27, SUB, buf, false);
-        const char *note = tr(s2 ? T_START_S2_BASE : v->openpak ? T_START_NEEDS : T_START_MISSING);
-        ui_text(x + 24, 614, 17, !s2 && !v->openpak ? WARN : ACCENT, note);
+        const char *note = tr(!op ? T_START_S2_BASE : v->openpak ? T_START_NEEDS : T_START_MISSING);
+        ui_text(x + 24, 614, 17, op && !v->openpak ? WARN : ACCENT, note);
     }
     char left[64];
     snprintf(left, sizeof left, "%s \xc2\xb7 v" APP_VERSION, tr(T_APP));

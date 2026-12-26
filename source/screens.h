@@ -10,7 +10,7 @@
 #include "core/parts.h"
 
 typedef enum {
-    S_MAIN, S_BACKUPS, S_PARTS, S_START,                     // list screens; S_START: the two looks
+    S_MAIN, S_BACKUPS, S_PARTS, S_START,                     // list screens; S_START: which buttons
     S_CONFIRM_INSTALL, S_CONFIRM_REMOVE, S_CONFIRM_RESTORE, S_CONFIRM_DELETE, S_CONFIRM_UPDATE,   // two-button dialogs
     S_PROGRESS, S_RESTART, S_ERROR, S_INFO, S_ABOUT, S_LANG, S_DISCLAIMER          // one-button dialogs (S_INFO: a note on the parts screen)
 } Screen;
@@ -18,7 +18,7 @@ typedef enum {
 // Every row opens the next step (a screen or a confirmation); About is Y, Exit is +.
 enum { MAIN_INSTALL, MAIN_RESTORE, MAIN_REMOVE, MAIN_UPDATE, MAIN_COUNT };
 // cards of the start screen
-enum { START_STOCK, START_S2 };
+enum { START_OPENPAK, START_SWITCH };
 // rows of the parts screen besides the parts themselves
 enum { ITEM_NS2 = 100, ITEM_INSTALL = 101, ITEM_OPENPAK = 102, ITEM_ULTRAHAND = 103 };
 enum { STATE_SHOWN_NONE, STATE_SHOWN_BASIC, STATE_SHOWN_OTHER };
@@ -38,6 +38,8 @@ typedef struct {
     bool off;                        // 2on1 is switched off in Ultrahand
     bool keep5;                      // only the newest 5 backups are kept
     bool reinstall;                  // OpenPak changed since HOME was installed
+    bool icons_differ;               // the installed buttons are not the chosen ones
+    bool installed_openpak;          // HOME was installed with the OpenPak buttons
     const char *message;             // dialog / error text ('\n' separated)
     bool fatal;                      // error dialog closes the app
     const char *ptitle, *pwhat;      // progress

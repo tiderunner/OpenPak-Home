@@ -1,7 +1,7 @@
 # OpenPak HOME 1.11.0
 
-- **New start screen:** choose between **Original Switch** (the usual HOME menu with the OpenPak buttons, needs OpenPak) and **Switch 2 look** (based on 2on1 by natsumecy, works without OpenPak)
-- **Original Switch** removes an installed design, with a backup first
+- **New start screen:** choose the Switch 2 look with **OpenPak buttons** (needs OpenPak) or with the usual **Switch buttons** (as in 2on1 by natsumecy, works without OpenPak)
+- If your choice differs from the installed design, the app shows **Reinstall needed**
 - **B** in the main menu takes you back to the choice
 - **New languages:** French, Spanish, Portuguese (Portugal) and Portuguese (Brazil). French is based on natsumecy's translation
 - The Ultrahand menu is now in French, Spanish and Portuguese too

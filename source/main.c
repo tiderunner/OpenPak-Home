@@ -285,6 +285,9 @@ static void refresh_state(void) {
     g_v.off = g_v.state == STATE_BASIC && installed_off(&e);
     g_v.built_for = !g_v.off && g_v.state == STATE_BASIC && g_built[0] && strcmp(g_built, g_fw) ? g_built : NULL;
     g_v.reinstall = !g_v.off && g_v.state == STATE_BASIC && (g_v.built_for || openpak_changed(&e));
+    g_v.installed_openpak = g_v.state == STATE_BASIC && installed_openpak_icons(&e);
+    g_v.icons_differ = !g_v.off && g_v.state == STATE_BASIC && g_v.openpak && (installed_parts(&e) & PART_BIT(PART_HOME)) &&
+                       g_v.installed_openpak != g_v.openpak_icons;
     g_v.nbackups = list_backups(&e, g_backups, 16);
     for (int i = 0; i < g_v.nbackups; i++) backup_system(&e, g_backups[i], g_backup_fw[i], sizeof g_backup_fw[i]);
     if (g_v.backup_sel >= g_v.nbackups) g_v.backup_sel = g_v.nbackups ? g_v.nbackups - 1 : 0;
@@ -636,11 +639,12 @@ static void show_news(void) {
     show(S_ABOUT, "%s", tr(T_NEWS));
 }
 
-// After the splash (and the disclaimer the first time): the two looks, with HOME's start-up sound.
+// After the splash (and the disclaimer the first time): which buttons, with HOME's start-up sound.
 static void start_main(void) {
     g_v.splash = false;
     go_start();
-    g_v.start_sel = design_active() || !g_v.openpak ? START_S2 : START_STOCK;
+    bool op = design_active() ? g_v.installed_openpak : g_v.openpak && g_v.openpak_icons;
+    g_v.start_sel = op ? START_OPENPAK : START_SWITCH;
     load_sounds();
     audio_play(SND_STARTUP);
     check_start();
@@ -723,10 +727,14 @@ static bool activate(void) {                     // false = leave the app
     switch (g_v.screen) {
     case S_START:
         refresh_state();
-        if (g_v.start_sel == START_S2) go_main();
-        else if (!g_v.openpak) show(S_ABOUT, "%s", tr(T_START_NO_OPENPAK));
-        else if (design_active()) show(S_CONFIRM_REMOVE, "%s", tr(T_CF_REMOVE));
-        else show(S_ABOUT, "%s", tr(T_START_ALREADY));
+        if (g_v.start_sel == START_OPENPAK && !g_v.openpak) { show(S_ABOUT, "%s", tr(T_START_NO_OPENPAK)); break; }
+        if (g_v.openpak) {                       // without OpenPak there is nothing to choose
+            g_v.openpak_icons = g_v.start_sel == START_OPENPAK;
+            save_settings();
+            refresh_state();
+        }
+        go_main();
+        g_v.sel = MAIN_INSTALL;
         break;
     case S_MAIN:
         switch (g_v.sel) {
@@ -742,7 +750,7 @@ static bool activate(void) {                     // false = leave the app
     case S_PARTS: {
         int item = screens_parts_item(&g_v, g_v.psel);
         if (item == ITEM_INSTALL) confirm_install();
-        else if (item == ITEM_OPENPAK) { g_v.openpak_icons = !g_v.openpak_icons; save_settings(); }
+        else if (item == ITEM_OPENPAK) { g_v.openpak_icons = !g_v.openpak_icons; save_settings(); refresh_state(); }
         else if (item == ITEM_ULTRAHAND) { g_v.uh_menu = !g_v.uh_menu; save_settings(); }
         else if (item < PART_COUNT) g_v.parts ^= PART_BIT(item);
         else if (item == ITEM_NS2) { char t[1024]; screens_ns2_text(&g_v, t, sizeof t); show(S_INFO, "%s", t); }
@@ -907,7 +915,7 @@ int main(int argc, char *argv[]) {
             }
         }
         if (g_v.screen == S_START && (k & (HidNpadButton_AnyLeft | HidNpadButton_AnyRight))) {
-            int to = (k & HidNpadButton_AnyRight) ? START_S2 : START_STOCK;
+            int to = (k & HidNpadButton_AnyRight) ? START_SWITCH : START_OPENPAK;
             audio_play(to != g_v.start_sel ? SND_FOCUS : SND_LIMIT);
             g_v.start_sel = to;
         }

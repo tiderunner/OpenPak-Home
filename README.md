@@ -48,17 +48,17 @@ Am PC gerendert, keine Fotos.
 ## Voraussetzungen
 
 - Switch mit Atmosphère, Firmware **22.5.0, 23.0.1, 23.5.0 oder 23.6.0**
-- Für **Original Switch** und die OpenPak-Buttons: [OpenPak Switch Patcher](https://github.com/openpak/switch-patcher), auf **OpenPak** umgeschaltet. Der **Switch-2-Look** geht auch ohne
+- Für die **OpenPak-Buttons**: [OpenPak Switch Patcher](https://github.com/openpak/switch-patcher), auf **OpenPak** umgeschaltet. Mit **Switch-Buttons** geht es auch ohne
 
 ## Installation
 
 1. Mit OpenPak: im OpenPak Switch Patcher **OpenPak** auswählen.
 2. `openpak-home.nro` aus den [Releases](https://github.com/tiderunner/openpak-home/releases)
    nach `sdmc:/switch/OpenPak-Home/` kopieren.
-3. Im Homebrew-Menü starten, **Switch-2-Look** und dann **Design installieren** wählen und **HOME-Menü** angehakt lassen.
+3. Im Homebrew-Menü starten, **OpenPak-Buttons** oder **Switch-Buttons** und dann **Design installieren** wählen und **HOME-Menü** angehakt lassen.
 4. Neu starten.
 
-Zurück zum normalen HOME: am Startbildschirm **Original Switch** wählen (oder **Design entfernen**) und neu starten.
+Zum Entfernen in der App **Design entfernen** wählen und neu starten.
 
 ## Updates und Sprache
 

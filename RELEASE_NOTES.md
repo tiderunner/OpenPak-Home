@@ -1,7 +1,7 @@
 # OpenPak HOME 1.11.0
 
-- **Neuer Startbildschirm:** Du wählst zwischen **Original Switch** (normales HOME-Menü mit den OpenPak-Buttons, braucht OpenPak) und **Switch-2-Look** (basiert auf 2on1 von natsumecy, geht auch ohne OpenPak)
-- **Original Switch** entfernt ein installiertes Design, vorher mit Backup
+- **Neuer Startbildschirm:** Du wählst den Switch-2-Look mit **OpenPak-Buttons** (braucht OpenPak) oder mit den normalen **Switch-Buttons** (wie im 2on1 von natsumecy, geht auch ohne OpenPak)
+- Passt die Wahl nicht zum installierten Design, zeigt die App **Neu installieren**
 - Vom Hauptmenü kommst du mit **B** zurück zur Auswahl
 - **Neue Sprachen:** Französisch, Spanisch, Portugiesisch (Portugal) und Portugiesisch (Brasilien). Französisch beruht auf der Übersetzung von natsumecy
 - Das Ultrahand-Menü gibt es jetzt auch auf Französisch, Spanisch und Portugiesisch

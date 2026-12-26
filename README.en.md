@@ -48,17 +48,17 @@ Rendered on a PC, not photos.
 ## Requirements
 
 - Switch with Atmosphère, firmware **22.5.0, 23.0.1, 23.5.0 or 23.6.0**
-- For **Original Switch** and the OpenPak buttons: [OpenPak Switch Patcher](https://github.com/openpak/switch-patcher), switched to **OpenPak**. The **Switch 2 look** works without it
+- For the **OpenPak buttons**: [OpenPak Switch Patcher](https://github.com/openpak/switch-patcher), switched to **OpenPak**. With **Switch buttons** it works without it
 
 ## Installation
 
 1. With OpenPak: select **OpenPak** in the OpenPak Switch Patcher.
 2. Copy `openpak-home.nro` from the [releases](https://github.com/tiderunner/openpak-home/releases)
    to `sdmc:/switch/OpenPak-Home/`.
-3. Start it from the homebrew menu, choose **Switch 2 look**, then **Install design** and keep **HOME menu** checked.
+3. Start it from the homebrew menu, choose **OpenPak buttons** or **Switch buttons**, then **Install design** and keep **HOME menu** checked.
 4. Reboot.
 
-Back to the usual HOME: choose **Original Switch** on the start screen (or **Remove design**) and reboot.
+To remove it, choose **Remove design** in the app and reboot.
 
 ## Updates and language
 

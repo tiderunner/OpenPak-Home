@@ -445,6 +445,17 @@ bool openpak_changed(const Env *e) {
     return (uint32_t)strtoul(text, NULL, 16) != brand_crc(e);
 }
 
+bool installed_openpak_icons(const Env *e) {
+    char live[PATHMAX], uh[PATHMAX];
+    snprintf(live, sizeof live, "%s/atmosphere/contents/" OPENPAK_HOME, e->root);
+    for (int k = 0; k < 2; k++) {                       // Ultrahand may have swapped the picture
+        snprintf(uh, sizeof uh, "%s/" UH_PACKAGE "/icons/%s", e->root, k ? "openpak.szs" : "stock.szs");
+        if (same_file(live, uh)) return k;
+    }
+    snprintf(live, sizeof live, "%s/" BRAND_RECORD, e->root);
+    return exists(live);
+}
+
 static bool build_job(const Env *e, const Job *j, const ProInputs *snd, uint8_t **d, size_t *n, const char **why) {
     uint8_t *stock; size_t sn;
     if (!e->read(e->read_ctx, j->t ? j->t : &j->src, &stock, &sn, why)) return false;
