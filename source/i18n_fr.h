@@ -19,6 +19,7 @@ static const char *const FR[T_COUNT] = {
     [T_START_MISSING] = "OpenPak introuvable",
     [T_START_SW] = "Boutons Switch",
     [T_START_SW_DESC] = "Les boutons Switch habituels, comme dans 2on1.",
+    [T_START_SW_BEHIND] = "Les icônes Switch habituelles. OpenPak reste actif derrière.",
     [T_START_S2_BASE] = "Basé sur 2on1 de natsumecy",
     [T_START_ACTIVE] = "Actif",
     [T_START_NO_OPENPAK] = "OpenPak est introuvable. Installez-le d'abord avec OpenPak Switch Patcher.\n\nLes boutons Switch fonctionnent sans lui.",

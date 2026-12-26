@@ -1,6 +1,7 @@
 # OpenPak HOME 1.11.0
 
 - **New start screen:** choose the Switch 2 look with **OpenPak buttons** (needs OpenPak) or with the usual **Switch buttons** (as in 2on1 by natsumecy, works without OpenPak)
+- With Switch buttons only the icons change, OpenPak keeps working behind them
 - If your choice differs from the installed design, the app shows **Reinstall needed**
 - **B** in the main menu takes you back to the choice
 - **New languages:** French, Spanish, Portuguese (Portugal) and Portuguese (Brazil). French is based on natsumecy's translation
