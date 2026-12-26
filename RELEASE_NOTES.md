@@ -1,6 +1,7 @@
 # OpenPak HOME 1.11.0
 
 - **Rettungsmenü für hekate:** Startet HOME nicht mehr (z. B. nach einem Firmware-Update), schaltet es das Design ab, ganz ohne PC
+- Nach dem Abschalten geht es von selbst zurück zu hekate
 - Die Design-Dateien werden nicht gelöscht, sondern als Backup abgelegt. Laden kannst du es unter **Backups verwalten**
 - Die App legt den Boot-Eintrag **OpenPak HOME SOS** selbst an (in hekate unter **More Configs**)
 - Bedienung mit Lautstärke und Power

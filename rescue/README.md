@@ -2,7 +2,7 @@
 
 Ein eigener Payload für den Fall, dass das HOME-Menü nach einem Firmware-Update nicht mehr startet.
 **Design abschalten** verschiebt die Dateien der App aus `atmosphere/contents` in ein neues Backup unter
-`switch/OpenPak-Home/backups/`. Die App kann es wieder laden. Welche Dateien das sind, schreibt die App in
+`switch/OpenPak-Home/backups/`. Die App kann es wieder laden. Danach startet hekate von selbst. Welche Dateien das sind, schreibt die App in
 `switch/OpenPak-Home/rescue.txt`. Andere Mods bleiben unberührt.
 
 ![Menü](../docs/rescue.png)

@@ -181,7 +181,13 @@ static void disable_design(void)
 	sd_end(); // Write everything out before the power can be cut.
 
 	if (res == OFF_DONE)
+	{
+		// Straight back to hekate. Only returns if that was not possible.
 		SHOW(dlg_done, DLG_DONE);
+		msleep(3000);
+		back_to_hekate();
+		SHOW(dlg_nohekate, DLG_NOHEKATE);
+	}
 	else if (res == OFF_NOTHING)
 		SHOW(dlg_nothing, DLG_NOTHING);
 	else

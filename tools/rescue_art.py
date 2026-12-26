@@ -56,7 +56,7 @@ def main_screen():
     d.line([30, 646, W - 30, 646], fill=LINE, width=1)
     foot = 'Lautstärke / Volume: wählen · select      Power: OK'
     d.text((W - 56 - d.textlength(foot, font=font(22)), 668), foot, font=font(22), fill=FG)
-    d.text((56, 668), 'Testversion 9', font=font(22), fill=SUB)
+    d.text((56, 668), 'Version 1.11.0', font=font(22), fill=SUB)
     return im
 
 
@@ -153,7 +153,8 @@ screens = {
     'dlg_ask': dialog('Design abschalten?', 'Die Dateien werden in ein Backup verschoben.', 'The files are moved into a backup.',
                       'Power: Ja / Yes      Lautstärke / Volume: Nein / No'),
     'dlg_work': dialog('Bitte warten ...', 'Nicht ausschalten.', 'Do not power off.', ''),
-    'dlg_done': dialog('Design abgeschaltet', 'Die App kann das Backup wieder laden.', 'The app can load the backup again.'),
+    'dlg_done': dialog('Design abgeschaltet', 'Die App kann das Backup wieder laden.', 'The app can load the backup again.',
+                       'Zurück zu hekate / Back to hekate ...'),
     'dlg_nothing': dialog('Nichts abzuschalten', 'Keine Design-Dateien gefunden. App einmal öffnen.', 'No design files found. Open the app once.'),
     'dlg_failed': dialog('Nicht alles verschoben', 'SD-Karte am PC prüfen.', 'Not everything was moved. Check the SD card.'),
     'dlg_nohekate': dialog('hekate nicht gefunden', 'bootloader/update.bin fehlt. Bitte ausschalten.',

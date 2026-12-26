@@ -2,7 +2,7 @@
 
 A payload of its own for the case that the HOME menu no longer starts after a firmware update.
 **Disable design** moves the app's files from `atmosphere/contents` into a new backup under
-`switch/OpenPak-Home/backups/`. The app can load it again. The app lists these files in
+`switch/OpenPak-Home/backups/`. The app can load it again. hekate then starts by itself. The app lists these files in
 `switch/OpenPak-Home/rescue.txt`. Other mods are left alone.
 
 ![Menu](../docs/rescue.png)
