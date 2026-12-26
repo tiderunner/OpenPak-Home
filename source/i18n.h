@@ -1,9 +1,10 @@
-// On-screen text in English, Simplified Chinese, Japanese and German. The language follows the console's
+// On-screen text in English, Simplified Chinese, Japanese, German, French, Spanish and Portuguese (Portugal
+// and Brazil). The language follows the console's
 // system language unless one is chosen in the app (saved in sdmc:/switch/OpenPak-Home/settings.txt).
 // Formats keep the same arguments in the same order in every language.
 #pragma once
 
-typedef enum { LANG_EN, LANG_ZH, LANG_JA, LANG_DE, LANG_COUNT } Lang;
+typedef enum { LANG_EN, LANG_ZH, LANG_JA, LANG_DE, LANG_FR, LANG_ES, LANG_PT, LANG_PTBR, LANG_COUNT } Lang;
 
 typedef enum {
     T_APP, T_TITLE_PARTS, T_TITLE_BACKUPS,
@@ -60,7 +61,7 @@ const char *tr(TextId id);
 // A message from the core (errors, progress steps, file check notes), written in English there:
 // its translation, or the message itself (file paths, unknown text).
 const char *tr_msg(const char *english);
-// A language's own name ("English", "简体中文", "日本語", "Deutsch").
+// A language's own name ("English", "简体中文", "日本語", "Deutsch", ...).
 const char *i18n_name(Lang l);
 // Lang for a libnx SetLanguage value (anything else: English).
 Lang i18n_from_system(int set_language);

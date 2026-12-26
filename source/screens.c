@@ -481,9 +481,9 @@ static void dialog(const View *v) {
 }
 
 // ---- language picker: a dialog with one row per choice ----
-#define LANG_ROW_H 64
-static int lang_h(void) { return 76 + LANG_ROWS * (LANG_ROW_H + 8) + 16; }
-static int lang_row_y(int i) { return (UI_H - lang_h()) / 2 + 76 + i * (LANG_ROW_H + 8); }
+#define LANG_ROW_H 52
+static int lang_h(void) { return 76 + LANG_ROWS * (LANG_ROW_H + 6) + 14; }
+static int lang_row_y(int i) { return (UI_H - lang_h()) / 2 + 76 + i * (LANG_ROW_H + 6); }
 
 static void lang_dialog(const View *v) {
     int x = (UI_W - DLG_W) / 2, y = (UI_H - lang_h()) / 2;
@@ -496,7 +496,7 @@ static void lang_dialog(const View *v) {
         char label[96];
         if (i == 0) snprintf(label, sizeof label, tr(T_LANG_AUTO), i18n_name((Lang)v->lang_system));
         else snprintf(label, sizeof label, "%s", i18n_name((Lang)(i - 1)));
-        ui_text(rx + 30, ry + 41, 24, sel ? ACCENT : FG, label);
+        ui_text(rx + 30, ry + 35, 24, sel ? ACCENT : FG, label);
         if (cur) ui_circle(rx + rw - 34, ry + LANG_ROW_H / 2, 6, ACCENT);      // the current choice
     }
 }

@@ -128,7 +128,7 @@ static char g_home[512];                  // where it will be once it has left t
 static char g_built[20];                  // system version of the install, if known
 static char g_seen[16];                   // app version whose news have been shown
 static int g_agreed;                     // disclaimer version the user agreed to (0 = none)
-static const char *const LANG_CODE[LANG_COUNT] = {"en", "zh", "ja", "de"};
+static const char *const LANG_CODE[LANG_COUNT] = {"en", "zh", "ja", "de", "fr", "es", "pt", "br"};
 static void apply_lang(void) {
     Lang l = g_v.lang_choice ? (Lang)(g_v.lang_choice - 1) : (Lang)g_v.lang_system;
     i18n_set(l);

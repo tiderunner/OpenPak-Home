@@ -65,7 +65,7 @@ To remove it, choose **Remove design** in the app and reboot.
 - The **OpenPak icons** switch on the Install screen chooses between OpenPak and stock icons.
 - After a firmware update the app warns when OpenPak HOME has to be installed again. If HOME no longer starts at all, delete the folder on the SD card.
 - **Ultrahand is optional** (**Ultrahand menu** switch, off by default): the **OpenPak HOME** package with OpenPak HOME off/on, icons, backup deletion, info and update.
-- The app speaks English, German, Chinese and Japanese. It follows the console language, or press **−** to choose.
+- The app speaks English, German, French, Spanish, Portuguese (Portugal and Brazil), Chinese and Japanese. It follows the console language, or press **−** to choose.
 - If it shows **Reinstall needed**, OpenPak has changed since the last install.
 - Before an update the app shows what is new.
 - Problems: **Y** (About), then **X** saves `sdmc:/switch/OpenPak-Home/report.txt`. Attach that file to your report.
@@ -94,6 +94,7 @@ If HOME no longer starts, **Disable design** moves the design files into a backu
 ## Credits and license
 
 - **2on1 UI and 2on1 Installer (the base of this fork):** [natsumecy](https://github.com/natsumecy), MIT license (see [LICENSE](LICENSE))
+- The French texts are based on the translation by [natsumecy](https://github.com/natsumecy) (2on1 Installer 0.3.4).
 - **OpenPak:** [OpenPak project](https://github.com/openpak). Name and logo belong to the project.
 - The original thanks 761699368 (tekqart) and haydn213 for testing.
 - Libraries: FreeType (Portions of this software are copyright © 2026 The FreeType Project,

@@ -1,5 +1,7 @@
 # OpenPak HOME 1.11.0
 
+- **New languages:** French, Spanish, Portuguese (Portugal) and Portuguese (Brazil). French is based on natsumecy's translation
+- The Ultrahand menu is now in French, Spanish and Portuguese too
 - **Rescue menu for hekate:** if HOME no longer starts (after a firmware update, say), it switches the design off, no PC needed
 - After disabling, it returns to hekate by itself
 - The design files are not deleted but kept as a backup. Load it under **Manage backups**
