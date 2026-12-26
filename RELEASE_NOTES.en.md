@@ -1,4 +1,21 @@
-# OpenPak HOME 1.10.0
+# OpenPak HOME 1.11.0
+
+- The project page no longer shows screenshots of the console UI and has a **Legal** section
+- **New start screen:** choose the Switch 2 look with **OpenPak buttons** (needs OpenPak) or with the usual **Switch buttons** (as in 2on1 by natsumecy, works without OpenPak)
+- With Switch buttons only the icons change, OpenPak keeps working behind them
+- You are asked only once, after that the app opens on the main menu
+- If your choice differs from the installed design, the app shows **Reinstall needed**
+- **B** in the main menu takes you back to the choice
+- **New languages:** French, Spanish, Portuguese (Portugal) and Portuguese (Brazil). French is based on natsumecy's translation
+- The Ultrahand menu is now in French, Spanish and Portuguese too
+- **Rescue menu for hekate:** if HOME no longer starts (after a firmware update, say), it switches the design off, no PC needed
+- After disabling, it returns to hekate by itself
+- The design files are not deleted but kept as a backup. Load it under **Manage backups**
+- The app creates the boot entry **OpenPak HOME SOS** itself (in hekate under **More Configs**)
+- Works with the volume and power buttons
+- Open the app once after updating so that the rescue menu knows your files
+
+## 1.10.0
 
 - **New folder:** app, backups and settings are now in `sdmc:/switch/OpenPak-Home`. The old folder moves at first start
 

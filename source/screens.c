@@ -128,8 +128,8 @@ static void status_rows(const View *v, int y) {
     char fw[64], nb[16];
     snprintf(fw, sizeof fw, "%s%s", v->fw ? v->fw : "?", v->fw_ok ? "" : tr(T_ST_UNTESTED));
     snprintf(nb, sizeof nb, "%d", v->nbackups);
-    const char *vals[3] = {fw, v->off ? tr(T_ST_OFF) : v->reinstall ? tr(T_ST_REINSTALL) : STATE[v->state], nb};
-    Color cols[3] = {v->fw_ok ? SUB : WARN, v->reinstall || v->off ? WARN : v->state ? ACCENT : SUB, SUB};
+    const char *vals[3] = {fw, v->off ? tr(T_ST_OFF) : v->reinstall || v->icons_differ ? tr(T_ST_REINSTALL) : STATE[v->state], nb};
+    Color cols[3] = {v->fw_ok ? SUB : WARN, v->reinstall || v->icons_differ || v->off ? WARN : v->state ? ACCENT : SUB, SUB};
     ui_rect(PANE_X, y, PANE_R - PANE_X, 3 * 58, 14, PLATE);
     for (int i = 0; i < 3; i++) {
         int ry = y + i * 58;
@@ -288,7 +288,7 @@ static void main_screen(const View *v, bool focus) {
     if (v->update) ui_circle(LIST_X + LIST_W - 30, row_y(MAIN_UPDATE) + ROW_H / 2, 7, ACCENT);
     ui_vline(RULE_X, HEAD_Y + 18, FOOT_Y - HEAD_Y - 36, 1, LINE);
     ui_text(PANE_X, 152, 30, FG, tr(MAIN_ITEMS[item]));
-    const char *help = tr(item == MAIN_INSTALL && v->reinstall ? T_HELP_REINSTALL : MAIN_HELP[item]);
+    const char *help = tr(item == MAIN_INSTALL && v->reinstall ? T_HELP_REINSTALL : item == MAIN_INSTALL && v->icons_differ ? T_HELP_ICONS : MAIN_HELP[item]);
     char found[160], old[400];
     if (item == MAIN_INSTALL && v->built_for) {
         snprintf(old, sizeof old, tr(T_HELP_FIRMWARE), v->built_for, v->fw);
@@ -303,8 +303,96 @@ static void main_screen(const View *v, bool focus) {
     status_rows(v, FOOT_Y - 24 - 3 * 58);
     char left[64];
     snprintf(left, sizeof left, "%s \xc2\xb7 v" APP_VERSION, tr(T_APP));
-    Hint h[] = {{'-', tr(T_HINT_LANGUAGE)}, {'Y', tr(T_HINT_ABOUT)}, {'A', tr(T_HINT_OPEN)}, {'+', tr(T_HINT_EXIT)}};
-    footer(h, 4, left);
+    Hint h[] = {{'-', tr(T_HINT_LANGUAGE)}, {'Y', tr(T_HINT_ABOUT)}, {'A', tr(T_HINT_OPEN)}, {'B', tr(T_HINT_BACK)}, {'+', tr(T_HINT_EXIT)}};
+    footer(h, 5, left);
+}
+
+// ---- start screen: the successor look with OpenPak's or the Switch's buttons, each drawn small ----
+#define CARD_W 560
+#define CARD_H 455
+#define CARD_Y 175
+static int card_x(int i) { return 60 + i * 600; }
+
+// A HOME menu in small (2/5 of the screen), drawn here: nothing of the console's artwork is in the
+// app. The three buttons the two choices differ in show the console's own icons when they were read.
+static void dock_icon(int cx, int cy, int i, Color c) {
+    switch (i) {
+    case 0: ui_circle(cx, cy, 8, c); ui_circle(cx, cy, 5, PLATE); ui_circle(cx, cy, 2, c); break;          // online
+    case 1: ui_frame(cx - 9, cy - 8, 18, 14, 3, 2, c); ui_hline(cx - 5, cy - 4, 10, 2, c, 0);             // news
+            ui_hline(cx - 5, cy, 10, 2, c, 0); ui_rect(cx - 3, cy + 6, 6, 3, 1, c); break;
+    case 2: ui_frame(cx - 8, cy - 4, 16, 13, 2, 2, c); ui_frame(cx - 4, cy - 9, 8, 8, 4, 2, c); break;    // shop
+    case 3: ui_frame(cx - 10, cy - 7, 20, 15, 2, 2, c); ui_circle(cx - 3, cy + 2, 3, c);                  // album
+            ui_circle(cx + 3, cy + 3, 2, c); break;
+    case 4: ui_frame(cx - 9, cy - 3, 18, 12, 2, 2, c); ui_hline(cx - 6, cy - 6, 12, 2, c, 0);             // share
+            ui_hline(cx - 3, cy - 9, 6, 2, c, 0); break;
+    case 5: ui_frame(cx - 10, cy - 6, 20, 13, 6, 2, c); ui_circle(cx - 4, cy, 2, c);                      // controller
+            ui_circle(cx + 4, cy, 2, c); break;
+    case 6: ui_frame(cx - 6, cy - 9, 12, 18, 2, 2, c); ui_hline(cx - 2, cy + 4, 4, 2, c, 0); break;       // console
+    case 7: for (int k = 0; k < 4; k++) ui_rect(cx - 2 + (k == 0 ? -7 : k == 1 ? 7 : 0),                  // settings
+                                                cy - 2 + (k == 2 ? -7 : k == 3 ? 7 : 0), 4, 4, 1, c);
+            ui_circle(cx, cy, 6, c); ui_circle(cx, cy, 3, PLATE); break;
+    default: ui_circle(cx, cy + 1, 8, c); ui_circle(cx, cy + 1, 6, PLATE);                                // power
+             ui_rect(cx - 3, cy - 9, 6, 8, 0, PLATE); ui_vline(cx - 1, cy - 9, 9, 2, c); break;
+    }
+}
+
+static void miniature(const View *v, int x, int y, bool openpak, const ButtonIcon *icons) {
+    static const Color TILE[4] = {RGB(58, 96, 128), RGB(120, 92, 140), RGB(96, 120, 92), RGB(140, 104, 84)};
+    const Color green = RGB(64, 180, 80), blue = RGB(70, 130, 235), grey = RGB(150, 150, 158), teal = RGB(78, 211, 196);
+    ui_rect(x, y, 512, 288, 12, BG);
+    ui_circle(x + 36, y + 26, 12, LINE);                                       // profile
+    ui_text_right(x + 440, y + 31, 13, FG, "12:00");
+    ui_frame(x + 462, y + 21, 24, 12, 3, 2, FG); ui_rect(x + 465, y + 24, 14, 6, 1, green);             // battery
+    for (int i = 0; i < 5; i++) {                                              // games
+        int tx = x + 42 + i * 108;
+        ui_rect(tx, y + 78, i < 4 ? 102 : 38, 102, 6, TILE[i % 4]);
+        if (i < 4) ui_circle(tx + 51, y + 129, 18, RGBA(255, 255, 255, 60));
+    }
+    ui_rainbow(x + 39, y + 75, 108, 108, 9, 3, phase(v));
+    ui_rect(x + 87, y + 204, 338, 40, 20, PLATE);
+    const Color dock[9] = {openpak ? teal : RGB(235, 60, 60), green, openpak ? teal : RGB(240, 100, 60), blue,
+                           openpak ? RGB(240, 185, 40) : teal, grey, grey, grey, grey};
+    static const int REAL[9] = {BTN_ONLINE, -1, BTN_SHOP, -1, BTN_SHARE, -1, -1, -1, -1};
+    for (int i = 0; i < 9; i++) {
+        int cx = x + 108 + i * 37, cy = y + 224;
+        const ButtonIcon *b = REAL[i] >= 0 && icons && icons[REAL[i]].ok ? &icons[REAL[i]] : NULL;
+        if (!b) { dock_icon(cx, cy, i, dock[i]); continue; }
+        if (b->has_disc) ui_circle(cx, cy, 15, RGB(b->disc[0], b->disc[1], b->disc[2]));
+        int size = b->has_disc ? 22 : 24;
+        ui_mask(cx - size / 2, cy - size / 2, size, b->a, b->colour ? b->rgb : NULL, RGB(b->tint[0], b->tint[1], b->tint[2]));
+    }
+    ui_frame(x + 22, y + 267, 28, 13, 3, 2, FG);                               // handheld, and the hints
+    ui_button_glyph(x + 400, y + 273, 14, '+', FG, BG); ui_rect(x + 418, y + 270, 30, 6, 3, LINE);
+    ui_button_glyph(x + 456, y + 273, 14, 'A', FG, BG); ui_rect(x + 474, y + 270, 26, 6, 3, LINE);
+}
+
+static void start_screen(const View *v, bool focus) {
+    header(tr(T_APP));
+    ui_text_center(UI_W / 2, 146, 30, FG, tr(T_START_TITLE));
+    bool installed = v->state != STATE_SHOWN_NONE && !v->off;
+    static char buf[512];
+    for (int i = 0; i < 2; i++) {
+        int x = card_x(i);
+        bool sel = v->start_sel == i, op = i == START_OPENPAK;
+        ui_rect(x, CARD_Y, CARD_W, CARD_H, 16, PLATE);
+        if (sel && focus) cursor(v, x, CARD_Y, CARD_W, CARD_H, 16);
+        miniature(v, x + 24, CARD_Y + 20, op, op ? v->icons_op : v->icons_sw);
+        ui_text(x + 24, 516, 28, sel ? ACCENT : FG, tr(op ? T_START_OP : T_START_SW));
+        if (installed && op == v->installed_openpak) {
+            int w = ui_text_width(18, tr(T_START_ACTIVE)) + 24;
+            ui_rect(x + CARD_W - 24 - w, 492, w, 30, 15, LINE);
+            ui_text(x + CARD_W - 12 - w, 513, 18, FG, tr(T_START_ACTIVE));
+        }
+        wrap_even(tr(op ? T_START_OP_DESC : v->openpak ? T_START_SW_BEHIND : T_START_SW_DESC), 20, CARD_W - 48, buf, sizeof buf);
+        paragraph(x + 24, 550, 20, 27, SUB, buf, false);
+        const char *note = tr(!op ? T_START_S2_BASE : v->openpak ? T_START_NEEDS : T_START_MISSING);
+        ui_text(x + 24, 614, 17, op && !v->openpak ? WARN : ACCENT, note);
+    }
+    char left[64];
+    snprintf(left, sizeof left, "%s \xc2\xb7 v" APP_VERSION, tr(T_APP));
+    Hint h[] = {{'-', tr(T_HINT_LANGUAGE)}, {'Y', tr(T_HINT_ABOUT)}, {'A', tr(T_HINT_CHOOSE)}, {'B', tr(T_HINT_BACK)}, {'+', tr(T_HINT_EXIT)}};
+    if (!v->chosen) h[3] = h[4];                          // nothing to go back to the first time
+    footer(h, v->chosen ? 5 : 4, left);
 }
 
 static void backups_screen(const View *v, bool focus) {
@@ -481,9 +569,9 @@ static void dialog(const View *v) {
 }
 
 // ---- language picker: a dialog with one row per choice ----
-#define LANG_ROW_H 64
-static int lang_h(void) { return 76 + LANG_ROWS * (LANG_ROW_H + 8) + 16; }
-static int lang_row_y(int i) { return (UI_H - lang_h()) / 2 + 76 + i * (LANG_ROW_H + 8); }
+#define LANG_ROW_H 52
+static int lang_h(void) { return 76 + LANG_ROWS * (LANG_ROW_H + 6) + 14; }
+static int lang_row_y(int i) { return (UI_H - lang_h()) / 2 + 76 + i * (LANG_ROW_H + 6); }
 
 static void lang_dialog(const View *v) {
     int x = (UI_W - DLG_W) / 2, y = (UI_H - lang_h()) / 2;
@@ -496,7 +584,7 @@ static void lang_dialog(const View *v) {
         char label[96];
         if (i == 0) snprintf(label, sizeof label, tr(T_LANG_AUTO), i18n_name((Lang)v->lang_system));
         else snprintf(label, sizeof label, "%s", i18n_name((Lang)(i - 1)));
-        ui_text(rx + 30, ry + 41, 24, sel ? ACCENT : FG, label);
+        ui_text(rx + 30, ry + 35, 24, sel ? ACCENT : FG, label);
         if (cur) ui_circle(rx + rw - 34, ry + LANG_ROW_H / 2, 6, ACCENT);      // the current choice
     }
 }
@@ -540,13 +628,15 @@ void screens_draw(const View *v) {
     ui_text_background(BG);
     ui_clear(BG);
     switch (v->screen) {
+    case S_START: start_screen(v, true); break;
     case S_MAIN: main_screen(v, true); break;
     case S_BACKUPS: backups_screen(v, true); break;
     case S_PARTS: parts_screen(v, true); break;
     case S_PROGRESS: progress_screen(v); break;
     default: {                                                // dialogs
         Screen u = screens_under(v->screen);
-        if (u == S_MAIN) main_screen(v, false);
+        if (u == S_MAIN && v->at_start) start_screen(v, false);
+        else if (u == S_MAIN) main_screen(v, false);
         else if (u == S_BACKUPS) backups_screen(v, false);
         else if (u == S_PARTS) parts_screen(v, false);
         else if (v->splash) splash_screen(v);
@@ -558,6 +648,11 @@ void screens_draw(const View *v) {
 }
 
 int screens_hit(const View *v, int x, int y) {
+    if (v->screen == S_START) {
+        for (int i = 0; i < 2; i++)
+            if (x >= card_x(i) && x < card_x(i) + CARD_W && y >= CARD_Y && y < CARD_Y + CARD_H) return i;
+        return -1;
+    }
     if (v->screen == S_MAIN || v->screen == S_BACKUPS || v->screen == S_PARTS) {
         int first = v->screen == S_BACKUPS && v->backup_sel > 6 ? v->backup_sel - 6 : v->screen == S_PARTS ? parts_first(v) : 0;
         int total = v->screen == S_MAIN ? MAIN_COUNT : v->screen == S_BACKUPS ? v->nbackups : screens_parts_count(v);

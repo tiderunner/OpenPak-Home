@@ -8,15 +8,18 @@
 #include <stddef.h>
 #include "core/ns2.h"
 #include "core/parts.h"
+#include "core/openpak.h"
 
 typedef enum {
-    S_MAIN, S_BACKUPS, S_PARTS,                              // list screens
+    S_MAIN, S_BACKUPS, S_PARTS, S_START,                     // list screens; S_START: which buttons
     S_CONFIRM_INSTALL, S_CONFIRM_REMOVE, S_CONFIRM_RESTORE, S_CONFIRM_DELETE, S_CONFIRM_UPDATE,   // two-button dialogs
     S_PROGRESS, S_RESTART, S_ERROR, S_INFO, S_ABOUT, S_LANG, S_DISCLAIMER          // one-button dialogs (S_INFO: a note on the parts screen)
 } Screen;
 
 // Every row opens the next step (a screen or a confirmation); About is Y, Exit is +.
 enum { MAIN_INSTALL, MAIN_RESTORE, MAIN_REMOVE, MAIN_UPDATE, MAIN_COUNT };
+// cards of the start screen
+enum { START_OPENPAK, START_SWITCH };
 // rows of the parts screen besides the parts themselves
 enum { ITEM_NS2 = 100, ITEM_INSTALL = 101, ITEM_OPENPAK = 102, ITEM_ULTRAHAND = 103 };
 enum { STATE_SHOWN_NONE, STATE_SHOWN_BASIC, STATE_SHOWN_OTHER };
@@ -24,6 +27,9 @@ enum { STATE_SHOWN_NONE, STATE_SHOWN_BASIC, STATE_SHOWN_OTHER };
 typedef struct {
     Screen screen;
     int sel;                         // main menu item
+    int start_sel;                   // START_*
+    bool at_start;                   // dialogs of the main level sit on the start screen
+    bool chosen;                     // the buttons were chosen once: the app opens on the main menu
     int backup_sel, nbackups;
     const char (*backups)[32];       // "YYYYMMDD-HHMMSS", newest first
     const char (*backup_fw)[16];     // system version each backup was made on ("" = not recorded)
@@ -34,6 +40,9 @@ typedef struct {
     bool off;                        // 2on1 is switched off in Ultrahand
     bool keep5;                      // only the newest 5 backups are kept
     bool reinstall;                  // OpenPak changed since HOME was installed
+    bool icons_differ;               // the installed buttons are not the chosen ones
+    bool installed_openpak;          // HOME was installed with the OpenPak buttons
+    const ButtonIcon *icons_op, *icons_sw;   // BTN_COUNT each for the start screen; NULL = not read
     const char *message;             // dialog / error text ('\n' separated)
     bool fatal;                      // error dialog closes the app
     const char *ptitle, *pwhat;      // progress
@@ -67,4 +76,4 @@ int screens_parts_count(const View *v);
 int screens_parts_item(const View *v, int row);   // PART_* or ITEM_*
 // Screen a dialog sits on.
 Screen screens_under(Screen s);
-#define LANG_ROWS 5                      // language picker: same as the console, English, 简体中文, 日本語, Deutsch
+#define LANG_ROWS (LANG_COUNT + 1)       // language picker: same as the console, then every language

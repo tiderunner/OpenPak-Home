@@ -1,6 +1,20 @@
 #pragma once
 #include "buf.h"
 
+// The buttons that differ between the two looks, for the start screen: Online/Community, eShop and
+// GameShare/Rewards. Read on the console from the system's own HOME menu and from the user's OpenPak
+// install, so the app carries no icon of either.
+enum { BTN_ONLINE, BTN_SHOP, BTN_SHARE, BTN_COUNT };
+typedef struct {
+    bool ok, colour;                 // colour: rgb is used, else tint
+    uint8_t tint[3], disc[3];        // disc: the round button's own colour, when has_disc
+    bool has_disc;
+    uint8_t a[40 * 40], rgb[3][40 * 40];
+} ButtonIcon;
+
+bool openpak_button_icons(const uint8_t *brand, size_t brand_n, ButtonIcon out[BTN_COUNT]);
+bool stock_button_icons(const uint8_t *szs, size_t szs_n, ButtonIcon out[BTN_COUNT]);    // the stock ResidentMenu.szs
+
 // OpenPak icons on the 2on1 HOME menu.
 //
 // OpenPak replaces the eShop and Online buttons in memory, but leaves ResidentMenu.szs alone once a

@@ -1,9 +1,10 @@
-// On-screen text in English, Simplified Chinese, Japanese and German. The language follows the console's
+// On-screen text in English, Simplified Chinese, Japanese, German, French, Spanish and Portuguese (Portugal
+// and Brazil). The language follows the console's
 // system language unless one is chosen in the app (saved in sdmc:/switch/OpenPak-Home/settings.txt).
 // Formats keep the same arguments in the same order in every language.
 #pragma once
 
-typedef enum { LANG_EN, LANG_ZH, LANG_JA, LANG_DE, LANG_COUNT } Lang;
+typedef enum { LANG_EN, LANG_ZH, LANG_JA, LANG_DE, LANG_FR, LANG_ES, LANG_PT, LANG_PTBR, LANG_COUNT } Lang;
 
 typedef enum {
     T_APP, T_TITLE_PARTS, T_TITLE_BACKUPS,
@@ -12,6 +13,9 @@ typedef enum {
     T_HELP_INSTALL, T_HELP_RESTORE, T_HELP_REMOVE, T_HELP_UPDATE, T_HELP_REINSTALL, T_HELP_FIRMWARE, T_WARN_FIRMWARE, T_NEWS,
     T_UP_CHECKING, T_UP_DOWNLOADING, T_UP_LATEST, T_UP_FAILED, T_UP_AVAILABLE, T_UP_CONFIRM, T_BTN_UPDATE, T_ST_OFF, T_HELP_OFF, T_BK_KEEP, T_REPORT_SAVED, T_REPORT_FAILED,
     T_ABOUT,
+    // start screen: OpenPak's or the Switch's buttons
+    T_START_TITLE, T_START_OP, T_START_OP_DESC, T_START_NEEDS, T_START_MISSING, T_START_SW, T_START_SW_DESC, T_START_SW_BEHIND,
+    T_START_S2_BASE, T_START_ACTIVE, T_START_NO_OPENPAK, T_HELP_ICONS,
     // footer hints
     T_HINT_ABOUT, T_HINT_OPEN, T_HINT_EXIT, T_HINT_BACK, T_HINT_INSTALL, T_HINT_CHOOSE, T_HINT_DETAILS,
     T_HINT_DELETE, T_HINT_DELETE_ALL, T_HINT_RESTORE, T_HINT_LANGUAGE, T_HINT_SELECT,
@@ -60,7 +64,7 @@ const char *tr(TextId id);
 // A message from the core (errors, progress steps, file check notes), written in English there:
 // its translation, or the message itself (file paths, unknown text).
 const char *tr_msg(const char *english);
-// A language's own name ("English", "简体中文", "日本語", "Deutsch").
+// A language's own name ("English", "简体中文", "日本語", "Deutsch", ...).
 const char *i18n_name(Lang l);
 // Lang for a libnx SetLanguage value (anything else: English).
 Lang i18n_from_system(int set_language);

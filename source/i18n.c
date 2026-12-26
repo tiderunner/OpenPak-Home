@@ -39,12 +39,24 @@ static const char *const EN[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak has changed since the last install.\n\nInstall OpenPak HOME again so HOME picks up the new icons and colours.",
     [T_HELP_FIRMWARE] = "The system was updated since the last install (%s, now %s).\n\nInstall OpenPak HOME again. If this version is not supported yet, remove OpenPak HOME.",
     [T_WARN_FIRMWARE] = "Attention: OpenPak HOME was built for system %s, this console now runs %s.\n\nThe old files can stop HOME from starting. Install OpenPak HOME again, or remove it if this version is not supported yet.",
-    [T_NEWS] = "New in 1.10.0\n\nThe app's folder is now sdmc:/switch/OpenPak-Home. Backups and settings move along.",
+    [T_NEWS] = "New in 1.11.0\n\nStart screen: OpenPak or Switch buttons. Rescue menu in hekate (More Configs). Plus French, Spanish and Portuguese.",
     [T_HELP_REMOVE] = "Removes every OpenPak HOME file so HOME looks stock again.\n\nThe files are backed up first.",
     [T_ABOUT] = "Bringing the Switch 2 look to your Switch: a fan project, made just for fun. Not affiliated with Nintendo; use at your own risk.\n\n"
                 "Everything lives on the SD card and Atmosph\xc3\xa8re loads it at boot. No system file is touched: remove it and your console is exactly as before.\n\n"
                 "Please don\'t mix it with NXThemes Installer or other theme tools, as they change the same files. Remove one before using another.\n\n"
                 "Based on 2on1 Installer (MIT) by natsumecy\n\n" BTN_X "  Save an error report",
+    [T_START_TITLE] = "Which buttons should your Switch 2 look have?",
+    [T_START_OP] = "OpenPak buttons",
+    [T_START_OP_DESC] = "With OpenPak eShop, Community and Rewards.",
+    [T_START_NEEDS] = "Needs OpenPak",
+    [T_START_MISSING] = "OpenPak not found",
+    [T_START_SW] = "Switch buttons",
+    [T_START_SW_DESC] = "The usual Switch buttons, as in 2on1.",
+    [T_START_SW_BEHIND] = "The usual Switch button icons. OpenPak keeps working behind them.",
+    [T_START_S2_BASE] = "Based on 2on1 by natsumecy",
+    [T_START_ACTIVE] = "Active",
+    [T_START_NO_OPENPAK] = "OpenPak was not found. Set it up with the OpenPak Switch Patcher first.\n\nThe Switch buttons work without it.",
+    [T_HELP_ICONS] = "You chose other buttons than the installed ones.\n\nInstall the design again to apply your choice.",
     [T_HINT_ABOUT] = "About", [T_HINT_OPEN] = "Open", [T_HINT_EXIT] = "Exit", [T_HINT_BACK] = "Back",
     [T_HINT_INSTALL] = "Install", [T_HINT_CHOOSE] = "Choose", [T_HINT_DETAILS] = "Details", [T_HINT_DELETE] = "Delete", [T_HINT_DELETE_ALL] = "Delete all",
     [T_HINT_RESTORE] = "Restore", [T_HINT_LANGUAGE] = "Language", [T_HINT_SELECT] = "Select",
@@ -165,12 +177,24 @@ static const char *const ZH[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak 在上次安装后有变化。\n\n请重新安装 OpenPak HOME，让 HOME 菜单使用新的图标和颜色。",
     [T_HELP_FIRMWARE] = "上次安装后系统已更新（安装时 %s，现在 %s）。\n\n请重新安装 OpenPak HOME。如果尚不支持此版本，请删除 OpenPak HOME。",
     [T_WARN_FIRMWARE] = "注意：OpenPak HOME 是为系统 %s 生成的，本机现在是 %s。\n\n旧文件可能导致 HOME 菜单无法启动。请重新安装 OpenPak HOME；如果尚不支持此版本，请删除。",
-    [T_NEWS] = "1.10.0 新内容\n\n应用文件夹现在是 sdmc:/switch/OpenPak-Home。备份和设置一起搬过去。",
+    [T_NEWS] = "1.11.0 新内容\n\n启动画面可选 OpenPak 按钮或 Switch 按钮。hekate（More Configs）里的救援菜单。新增法语、西班牙语和葡萄牙语。",
     [T_HELP_REMOVE] = "删除全部 OpenPak HOME 文件，让 HOME 菜单恢复原样。\n\n这些文件会先备份。",
     [T_ABOUT] = "把 Switch 2 的界面带到你的 Switch 上，一个爱好者出于兴趣做的小项目。与任天堂无关，使用风险自负。\n\n"
                 "所有文件都放在 SD 卡上，由 Atmosph\xc3\xa8re 在开机时加载，不碰任何系统文件。删掉后，主机就和原来一模一样。\n\n"
                 "请不要和 NXThemes Installer 等主题工具混用，它们改的是同一批文件。换用别的工具前，先把当前的删掉。\n\n"
                 "基于 natsumecy 的 2on1 Installer（MIT）\n\n" BTN_X "  保存错误报告",
+    [T_START_TITLE] = "Switch 2 外观用哪种按钮？",
+    [T_START_OP] = "OpenPak 按钮",
+    [T_START_OP_DESC] = "带 OpenPak eShop、社区和奖励。",
+    [T_START_NEEDS] = "需要 OpenPak",
+    [T_START_MISSING] = "未找到 OpenPak",
+    [T_START_SW] = "Switch 按钮",
+    [T_START_SW_DESC] = "平常的 Switch 按钮，和 2on1 一样。",
+    [T_START_SW_BEHIND] = "按钮图标是 Switch 原版。OpenPak 仍在背后运行。",
+    [T_START_S2_BASE] = "基于 natsumecy 的 2on1",
+    [T_START_ACTIVE] = "使用中",
+    [T_START_NO_OPENPAK] = "未找到 OpenPak。请先用 OpenPak Switch Patcher 进行设置。\n\nSwitch 按钮不需要它。",
+    [T_HELP_ICONS] = "你选的按钮和已安装的不一样。\n\n请重新安装设计以应用。",
     [T_HINT_ABOUT] = "关于", [T_HINT_OPEN] = "打开", [T_HINT_EXIT] = "退出", [T_HINT_BACK] = "返回",
     [T_HINT_INSTALL] = "安装", [T_HINT_CHOOSE] = "选择", [T_HINT_DETAILS] = "详情", [T_HINT_DELETE] = "删除", [T_HINT_DELETE_ALL] = "全部删除",
     [T_HINT_RESTORE] = "恢复", [T_HINT_LANGUAGE] = "语言", [T_HINT_SELECT] = "确定",
@@ -291,12 +315,24 @@ static const char *const JA[T_COUNT] = {
     [T_HELP_REINSTALL] = "前回のインストール後に OpenPak が変更されました。\n\n新しいアイコンと色を反映するには、OpenPak HOME をもう一度インストールしてください。",
     [T_HELP_FIRMWARE] = "前回のインストール後にシステムが更新されました（%s → %s）。\n\nOpenPak HOME をもう一度インストールしてください。このバージョンに未対応の場合は、OpenPak HOME を削除してください。",
     [T_WARN_FIRMWARE] = "注意：OpenPak HOME はシステム %s 用に作られていますが、この本体は現在 %s です。\n\n古いファイルのままだと HOMEメニューが起動しないことがあります。再インストールするか、未対応の場合は削除してください。",
-    [T_NEWS] = "1.10.0 の新機能\n\nアプリのフォルダーが sdmc:/switch/OpenPak-Home になりました。バックアップと設定も移ります。",
+    [T_NEWS] = "1.11.0 の新機能\n\n最初の画面で OpenPak か Switch のボタンを選べます。hekate（More Configs）のレスキューメニュー。フランス語、スペイン語、ポルトガル語を追加。",
     [T_HELP_REMOVE] = "OpenPak HOME のファイルをすべて削除し、HOMEメニューを元に戻します。\n\nファイルは先にバックアップされます。",
     [T_ABOUT] = "Switch 2 の画面を、あなたの Switch に。ファンが趣味で作っている小さなプロジェクトです。任天堂とは関係がなく、ご利用は自己責任でお願いします。\n\n"
                 "ファイルはすべて SDカードにあり、起動時に Atmosph\xc3\xa8re が読み込みます。システムファイルには手を触れないので、削除すれば本体は元どおりです。\n\n"
                 "NXThemes Installer などのテーマツールとは同じファイルを変更するため、併用しないでください。別のツールを使う前に、今のテーマを削除してください。\n\n"
                 "natsumecy 氏の 2on1 Installer（MIT）がベース\n\n" BTN_X "  エラーレポートを保存",
+    [T_START_TITLE] = "Switch 2 スタイルのボタンは？",
+    [T_START_OP] = "OpenPak のボタン",
+    [T_START_OP_DESC] = "OpenPak の eShop、コミュニティ、リワード付き。",
+    [T_START_NEEDS] = "OpenPak が必要",
+    [T_START_MISSING] = "OpenPak が見つかりません",
+    [T_START_SW] = "Switch のボタン",
+    [T_START_SW_DESC] = "2on1 と同じ、いつもの Switch のボタン。",
+    [T_START_SW_BEHIND] = "ボタンの見た目は Switch のまま。OpenPak は裏で動き続けます。",
+    [T_START_S2_BASE] = "natsumecy 氏の 2on1 がベース",
+    [T_START_ACTIVE] = "使用中",
+    [T_START_NO_OPENPAK] = "OpenPak が見つかりません。先に OpenPak Switch Patcher で設定してください。\n\nSwitch のボタンは OpenPak なしで使えます。",
+    [T_HELP_ICONS] = "インストール済みとは違うボタンが選ばれています。\n\n反映するにはデザインをもう一度インストールしてください。",
     [T_HINT_ABOUT] = "情報", [T_HINT_OPEN] = "開く", [T_HINT_EXIT] = "終了", [T_HINT_BACK] = "戻る",
     [T_HINT_INSTALL] = "インストール", [T_HINT_CHOOSE] = "選ぶ", [T_HINT_DETAILS] = "詳細", [T_HINT_DELETE] = "削除", [T_HINT_DELETE_ALL] = "すべて削除",
     [T_HINT_RESTORE] = "復元", [T_HINT_LANGUAGE] = "言語", [T_HINT_SELECT] = "決定",
@@ -417,12 +453,24 @@ static const char *const DE[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak hat sich seit der letzten Installation geändert.\n\nInstalliere OpenPak HOME neu, damit HOME die neuen Icons und Farben übernimmt.",
     [T_HELP_FIRMWARE] = "Das System wurde seit der letzten Installation aktualisiert (%s, jetzt %s).\n\nInstalliere OpenPak HOME neu. Wird diese Version noch nicht unterstützt, entferne OpenPak HOME.",
     [T_WARN_FIRMWARE] = "Achtung: OpenPak HOME wurde für System %s gebaut, diese Konsole läuft jetzt mit %s.\n\nDie alten Dateien können den Start des HOME-Menüs verhindern. Installiere OpenPak HOME neu, oder entferne es, falls diese Version noch nicht unterstützt wird.",
-    [T_NEWS] = "Neu in 1.10.0\n\nDer Ordner der App heißt jetzt sdmc:/switch/OpenPak-Home. Backups und Einstellungen ziehen mit um.",
+    [T_NEWS] = "Neu in 1.11.0\n\nStartbildschirm: OpenPak- oder Switch-Buttons. Rettungsmenü in hekate (More Configs). Dazu Französisch, Spanisch und Portugiesisch.",
     [T_HELP_REMOVE] = "Entfernt alle Design-Dateien, HOME sieht dann wieder original aus.\n\nVorher wird ein Backup angelegt.",
     [T_ABOUT] = "Der Look der Switch 2 auf deiner Switch: ein Fanprojekt, nur zum Spaß. Keine Verbindung zu Nintendo, Nutzung auf eigene Gefahr.\n\n"
                 "Alles liegt auf der SD-Karte, Atmosph\xc3\xa8re lädt es beim Start. Keine Systemdatei wird angefasst: nach dem Entfernen ist alles wie vorher.\n\n"
                 "Bitte nicht mit NXThemes Installer oder anderen Theme-Tools mischen, sie ändern dieselben Dateien.\n\n"
                 "Basiert auf 2on1 Installer (MIT) von natsumecy\n\n" BTN_X "  Fehlerbericht speichern",
+    [T_START_TITLE] = "Welche Buttons soll dein Switch-2-Look haben?",
+    [T_START_OP] = "OpenPak-Buttons",
+    [T_START_OP_DESC] = "Mit OpenPak eShop, Community und Rewards.",
+    [T_START_NEEDS] = "Benötigt OpenPak",
+    [T_START_MISSING] = "OpenPak nicht gefunden",
+    [T_START_SW] = "Switch-Buttons",
+    [T_START_SW_DESC] = "Die gewohnten Switch-Buttons, wie im 2on1.",
+    [T_START_SW_BEHIND] = "Die gewohnten Switch-Symbole. OpenPak läuft dahinter weiter.",
+    [T_START_S2_BASE] = "Basiert auf 2on1 von natsumecy",
+    [T_START_ACTIVE] = "Aktiv",
+    [T_START_NO_OPENPAK] = "OpenPak wurde nicht gefunden. Richte es zuerst mit dem OpenPak Switch Patcher ein.\n\nDie Switch-Buttons gehen auch ohne.",
+    [T_HELP_ICONS] = "Du hast andere Buttons gewählt als installiert sind.\n\nInstalliere das Design neu, damit die Auswahl gilt.",
     [T_HINT_ABOUT] = "Info", [T_HINT_OPEN] = "Öffnen", [T_HINT_EXIT] = "Beenden", [T_HINT_BACK] = "Zurück",
     [T_HINT_INSTALL] = "Installieren", [T_HINT_CHOOSE] = "Auswählen", [T_HINT_DETAILS] = "Details", [T_HINT_DELETE] = "Löschen", [T_HINT_DELETE_ALL] = "Alle löschen",
     [T_HINT_RESTORE] = "Laden", [T_HINT_LANGUAGE] = "Sprache", [T_HINT_SELECT] = "Wählen",
@@ -512,7 +560,12 @@ static const char *const DE[T_COUNT] = {
     [T_MOVED_PART] = "Der Ordner der App ist jetzt sdmc:/switch/OpenPak-Home.\n\nEinige Einträge gab es dort schon, sie blieben im alten Ordner. Nichts wurde überschrieben. Prüfe sie und lösche dann den alten Ordner.",
 };
 
-static const char *const *const TABLE[LANG_COUNT] = {EN, ZH, JA, DE};
+#include "i18n_fr.h"
+#include "i18n_es.h"
+#include "i18n_pt.h"
+#include "i18n_ptbr.h"
+
+static const char *const *const TABLE[LANG_COUNT] = {EN, ZH, JA, DE, FR, ES, PT, PTBR};
 static Lang g_lang = LANG_EN;
 
 void i18n_set(Lang l) { g_lang = l < LANG_COUNT ? l : LANG_EN; }
@@ -525,7 +578,8 @@ const char *tr(TextId id) {
 }
 
 const char *i18n_name(Lang l) {
-    static const char *const N[LANG_COUNT] = {"English", "简体中文", "日本語", "Deutsch"};
+    static const char *const N[LANG_COUNT] = {"English", "简体中文", "日本語", "Deutsch", "Français", "Español",
+                                              "Português (Portugal)", "Português (Brasil)"};
     return l < LANG_COUNT ? N[l] : "";
 }
 
@@ -534,41 +588,45 @@ Lang i18n_from_system(int set_language) {
     case 0: return LANG_JA;                                  // SetLanguage_JA
     case 6: case 11: case 15: case 16: return LANG_ZH;       // ZHCN, ZHTW, ZHHANS, ZHHANT
     case 3: return LANG_DE;                                  // SetLanguage_DE
+    case 2: case 13: return LANG_FR;                         // FR, FRCA
+    case 5: case 14: return LANG_ES;                         // ES, ES419
+    case 9: return LANG_PT;                                  // PT
+    case 17: return LANG_PTBR;                               // PTBR
     default: return LANG_EN;
     }
 }
 
-// core messages: English, Chinese, Japanese, German
+// core messages, one column per language
 static const char *const MSG[][LANG_COUNT] = {
-    {"system title not found", "找不到系统程序", "システムタイトルが見つかりません", "Systemtitel nicht gefunden"},
-    {"system file not found", "找不到系统文件", "システムファイルが見つかりません", "Systemdatei nicht gefunden"},
-    {"the Switch 2 sound files are missing", "缺少 Switch 2 音效文件", "Switch 2 のサウンドファイルがありません", "die Switch-2-Sounddateien fehlen"},
-    {"the Switch 2 icons are missing", "缺少 Switch 2 图标", "Switch 2 のアイコンがありません", "die Switch-2-Icons fehlen"},
-    {"the Switch 2 HUD font is missing", "缺少 Switch 2 HUD 字体", "Switch 2 の HUD フォントがありません", "die Switch-2-HUD-Schrift fehlt"},
-    {"out of memory", "内存不足", "メモリーが足りません", "zu wenig Arbeitsspeicher"},
-    {"nothing is chosen", "没有选择任何内容", "何も選ばれていません", "nichts ausgewählt"},
-    {"cannot write to the SD card", "无法写入 SD 卡", "SDカードに書き込めません", "auf die SD-Karte kann nicht geschrieben werden"},
-    {"backup failed: nothing was changed", "备份失败：没有做任何改动", "バックアップに失敗しました。何も変更していません", "Backup fehlgeschlagen: nichts wurde geändert"},
-    {"cannot remove old files (restore the backup)", "无法删除旧文件（请恢复备份）", "古いファイルを削除できません（バックアップを復元してください）", "alte Dateien nicht löschbar (Backup laden)"},
-    {"cannot move new files in (restore the backup)", "无法放入新文件（请恢复备份）", "新しいファイルを置けません（バックアップを復元してください）", "neue Dateien nicht verschiebbar (Backup laden)"},
-    {"cannot write fsmitm.flag", "无法写入 fsmitm.flag", "fsmitm.flag を書き込めません", "fsmitm.flag nicht schreibbar"},
-    {"cannot remove files", "无法删除文件", "ファイルを削除できません", "Dateien nicht löschbar"},
-    {"backup not found", "找不到备份", "バックアップが見つかりません", "Backup nicht gefunden"},
-    {"copy failed", "复制失败", "コピーに失敗しました", "Kopieren fehlgeschlagen"},
-    {"bad backup name", "备份名称无效", "バックアップ名が正しくありません", "ungültiger Backup-Name"},
-    {"cannot delete the backup", "无法删除备份", "バックアップを削除できません", "Backup nicht löschbar"},
-    {"backing up current files", "正在备份当前文件", "今のファイルをバックアップ中", "aktuelle Dateien werden gesichert"},
-    {"installing", "正在安装", "インストール中", "wird installiert"},
-    {"done", "完成", "完了", "fertig"},
-    {"removing", "正在删除", "削除中", "wird entfernt"},
-    {"removing current files", "正在删除当前文件", "今のファイルを削除中", "aktuelle Dateien werden entfernt"},
-    {"restoring", "正在恢复", "復元中", "wird wiederhergestellt"},
-    {"Not found", "找不到", "見つかりません", "Nicht gefunden"},
-    {"Not a .zs file", "不是 .zs 文件", ".zs ファイルではありません", "Keine .zs-Datei"},
-    {"No HUD font inside", "里面没有 HUD 字体", "HUD フォントが入っていません", "Keine HUD-Schrift enthalten"},
-    {"Not a TrueType font", "不是 TrueType 字体", "TrueType フォントではありません", "Keine TrueType-Schrift"},
-    {"No textures inside", "里面没有贴图", "テクスチャが入っていません", "Keine Texturen enthalten"},
-    {"Not a sound archive", "不是音效档案", "サウンドアーカイブではありません", "Kein Soundarchiv"},
+    {"system title not found", "找不到系统程序", "システムタイトルが見つかりません", "Systemtitel nicht gefunden", "titre système introuvable", "no se encontró el título del sistema", "título do sistema não encontrado", "título do sistema não encontrado"},
+    {"system file not found", "找不到系统文件", "システムファイルが見つかりません", "Systemdatei nicht gefunden", "fichier système introuvable", "no se encontró el archivo del sistema", "ficheiro de sistema não encontrado", "arquivo de sistema não encontrado"},
+    {"the Switch 2 sound files are missing", "缺少 Switch 2 音效文件", "Switch 2 のサウンドファイルがありません", "die Switch-2-Sounddateien fehlen", "les sons de la Switch 2 manquent", "faltan los archivos de sonido de Switch 2", "faltam os ficheiros de som da Switch 2", "faltam os arquivos de som do Switch 2"},
+    {"the Switch 2 icons are missing", "缺少 Switch 2 图标", "Switch 2 のアイコンがありません", "die Switch-2-Icons fehlen", "les icônes de la Switch 2 manquent", "faltan los iconos de Switch 2", "faltam os ícones da Switch 2", "faltam os ícones do Switch 2"},
+    {"the Switch 2 HUD font is missing", "缺少 Switch 2 HUD 字体", "Switch 2 の HUD フォントがありません", "die Switch-2-HUD-Schrift fehlt", "la police HUD de la Switch 2 manque", "falta la fuente HUD de Switch 2", "falta a letra HUD da Switch 2", "falta a fonte HUD do Switch 2"},
+    {"out of memory", "内存不足", "メモリーが足りません", "zu wenig Arbeitsspeicher", "mémoire insuffisante", "no hay memoria suficiente", "memória insuficiente", "memória insuficiente"},
+    {"nothing is chosen", "没有选择任何内容", "何も選ばれていません", "nichts ausgewählt", "rien n'est choisi", "no se ha elegido nada", "nada foi escolhido", "nada foi escolhido"},
+    {"cannot write to the SD card", "无法写入 SD 卡", "SDカードに書き込めません", "auf die SD-Karte kann nicht geschrieben werden", "impossible d'écrire sur la carte SD", "no se puede escribir en la tarjeta SD", "não é possível escrever no cartão SD", "não é possível gravar no cartão SD"},
+    {"backup failed: nothing was changed", "备份失败：没有做任何改动", "バックアップに失敗しました。何も変更していません", "Backup fehlgeschlagen: nichts wurde geändert", "sauvegarde échouée : rien n'a été modifié", "falló la copia: no se ha cambiado nada", "a cópia falhou: nada foi alterado", "o backup falhou: nada foi alterado"},
+    {"cannot remove old files (restore the backup)", "无法删除旧文件（请恢复备份）", "古いファイルを削除できません（バックアップを復元してください）", "alte Dateien nicht löschbar (Backup laden)", "anciens fichiers non supprimés (restaure la sauvegarde)", "no se pueden quitar los archivos (restaura la copia)", "não é possível remover os ficheiros (repõe a cópia)", "não é possível remover os arquivos (restaure o backup)"},
+    {"cannot move new files in (restore the backup)", "无法放入新文件（请恢复备份）", "新しいファイルを置けません（バックアップを復元してください）", "neue Dateien nicht verschiebbar (Backup laden)", "nouveaux fichiers non placés (restaure la sauvegarde)", "no se pueden colocar los archivos (restaura la copia)", "não é possível colocar os ficheiros (repõe a cópia)", "não é possível mover os arquivos (restaure o backup)"},
+    {"cannot write fsmitm.flag", "无法写入 fsmitm.flag", "fsmitm.flag を書き込めません", "fsmitm.flag nicht schreibbar", "impossible d'écrire fsmitm.flag", "no se puede escribir fsmitm.flag", "não é possível escrever fsmitm.flag", "não é possível gravar fsmitm.flag"},
+    {"cannot remove files", "无法删除文件", "ファイルを削除できません", "Dateien nicht löschbar", "impossible de supprimer les fichiers", "no se pueden borrar los archivos", "não é possível apagar os ficheiros", "não é possível apagar os arquivos"},
+    {"backup not found", "找不到备份", "バックアップが見つかりません", "Backup nicht gefunden", "sauvegarde introuvable", "no se encontró la copia", "cópia não encontrada", "backup não encontrado"},
+    {"copy failed", "复制失败", "コピーに失敗しました", "Kopieren fehlgeschlagen", "la copie a échoué", "falló el copiado", "a cópia falhou", "a cópia falhou"},
+    {"bad backup name", "备份名称无效", "バックアップ名が正しくありません", "ungültiger Backup-Name", "nom de sauvegarde non valide", "nombre de copia no válido", "nome de cópia inválido", "nome de backup inválido"},
+    {"cannot delete the backup", "无法删除备份", "バックアップを削除できません", "Backup nicht löschbar", "impossible de supprimer la sauvegarde", "no se puede borrar la copia", "não é possível apagar a cópia", "não é possível apagar o backup"},
+    {"backing up current files", "正在备份当前文件", "今のファイルをバックアップ中", "aktuelle Dateien werden gesichert", "sauvegarde des fichiers actuels", "guardando los archivos actuales", "a guardar os ficheiros atuais", "salvando os arquivos atuais"},
+    {"installing", "正在安装", "インストール中", "wird installiert", "installation", "instalando", "a instalar", "instalando"},
+    {"done", "完成", "完了", "fertig", "terminé", "listo", "concluído", "concluído"},
+    {"removing", "正在删除", "削除中", "wird entfernt", "suppression", "quitando", "a remover", "removendo"},
+    {"removing current files", "正在删除当前文件", "今のファイルを削除中", "aktuelle Dateien werden entfernt", "suppression des fichiers actuels", "quitando los archivos actuales", "a remover os ficheiros atuais", "removendo os arquivos atuais"},
+    {"restoring", "正在恢复", "復元中", "wird wiederhergestellt", "restauration", "restaurando", "a repor", "restaurando"},
+    {"Not found", "找不到", "見つかりません", "Nicht gefunden", "Introuvable", "No encontrado", "Não encontrado", "Não encontrado"},
+    {"Not a .zs file", "不是 .zs 文件", ".zs ファイルではありません", "Keine .zs-Datei", "Pas un fichier .zs", "No es un archivo .zs", "Não é um ficheiro .zs", "Não é um arquivo .zs"},
+    {"No HUD font inside", "里面没有 HUD 字体", "HUD フォントが入っていません", "Keine HUD-Schrift enthalten", "Pas de police HUD dedans", "No contiene la fuente HUD", "Não contém a letra HUD", "Não contém a fonte HUD"},
+    {"Not a TrueType font", "不是 TrueType 字体", "TrueType フォントではありません", "Keine TrueType-Schrift", "Pas une police TrueType", "No es una fuente TrueType", "Não é um tipo de letra TrueType", "Não é uma fonte TrueType"},
+    {"No textures inside", "里面没有贴图", "テクスチャが入っていません", "Keine Texturen enthalten", "Pas de textures dedans", "No contiene texturas", "Não contém texturas", "Não contém texturas"},
+    {"Not a sound archive", "不是音效档案", "サウンドアーカイブではありません", "Kein Soundarchiv", "Pas une archive sonore", "No es un archivo de sonido", "Não é um arquivo de som", "Não é um arquivo de som"},
 };
 
 const char *tr_msg(const char *english) {
