@@ -33,7 +33,7 @@ def main_screen():
     d = ImageDraw.Draw(im)
     logo(d, 56, 30, 1.2)
     d.text((116, 34), 'OpenPak HOME', font=font(30, True), fill=FG)
-    d.text((388, 40), 'Rettung / Rescue', font=font(24), fill=SUB)
+    d.text((388, 40), 'SOS', font=font(24), fill=SUB)
     d.line([30, 88, W - 30, 88], fill=LINE, width=1)
     center(d, W / 2, 130, 'HOME startet nicht mehr? / HOME does not start?', font(28), FG)
     items = [('Design abschalten', 'Disable design'), ('Zurück zu hekate', 'Back to hekate'),
@@ -56,7 +56,7 @@ def main_screen():
     d.line([30, 646, W - 30, 646], fill=LINE, width=1)
     foot = 'Lautstärke / Volume: wählen · select      Power: OK'
     d.text((W - 56 - d.textlength(foot, font=font(22)), 668), foot, font=font(22), fill=FG)
-    d.text((56, 668), 'Testversion 8', font=font(22), fill=SUB)
+    d.text((56, 668), 'Testversion 9', font=font(22), fill=SUB)
     return im
 
 

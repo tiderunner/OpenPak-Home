@@ -8,7 +8,7 @@
 #define ICON "bootloader/res/openpak_home_nobox.bmp"
 #define ENTRY "bootloader/ini/openpak-home.ini"
 
-static const char ENTRY_TEXT[] = "[OpenPak HOME Rettung]\npayload=" PAYLOAD "\nicon=" ICON "\n";
+static const char ENTRY_TEXT[] = "[OpenPak HOME SOS]\npayload=" PAYLOAD "\nicon=" ICON "\n";
 
 static char *read_all(const char *path, size_t *len) {
     FILE *f = fopen(path, "rb");

@@ -80,7 +80,7 @@ To remove it, choose **Remove design** in the app and reboot.
 
 ## Rescue menu
 
-If hekate is on the SD card, the app creates the boot entry **OpenPak HOME Rettung** (under **More Configs**).
+If hekate is on the SD card, the app creates the boot entry **OpenPak HOME SOS** (under **More Configs**).
 If HOME no longer starts, **Disable design** moves the design files into a backup. More in [rescue/](rescue/README.en.md).
 
 ## Good to know

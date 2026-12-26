@@ -15,7 +15,7 @@ Die App legt beim Start alles selbst an (wenn es den Ordner `bootloader` gibt):
 - `bootloader/ini/openpak-home.ini` (Boot-Eintrag)
 - `bootloader/res/openpak_home_nobox.bmp` (Symbol)
 
-In hekate dann **Launch → More Configs → OpenPak HOME Rettung**.
+In hekate dann **Launch → More Configs → OpenPak HOME SOS**.
 
 Bedienung: mit Lautstärke wählen, mit Power bestätigen (kein Touch).
 Nach drei Minuten ohne Eingabe schaltet sich die Konsole aus. „Zurück zu hekate“ startet `bootloader/update.bin`.

@@ -2,7 +2,7 @@
 
 - **Rescue menu for hekate:** if HOME no longer starts (after a firmware update, say), it switches the design off, no PC needed
 - The design files are not deleted but kept as a backup. Load it under **Manage backups**
-- The app creates the boot entry **OpenPak HOME Rettung** itself (in hekate under **More Configs**)
+- The app creates the boot entry **OpenPak HOME SOS** itself (in hekate under **More Configs**)
 - Works with the volume and power buttons
 - Open the app once after updating so that the rescue menu knows your files
 

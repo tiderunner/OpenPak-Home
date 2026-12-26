@@ -15,7 +15,7 @@ On start the app puts everything in place itself (if there is a `bootloader` fol
 - `bootloader/ini/openpak-home.ini` (boot entry)
 - `bootloader/res/openpak_home_nobox.bmp` (icon)
 
-Then in hekate: **Launch → More Configs → OpenPak HOME Rettung**.
+Then in hekate: **Launch → More Configs → OpenPak HOME SOS**.
 
 Controls: select with volume, confirm with power (no touch).
 The console powers off after three minutes without input. "Back to hekate" starts `bootloader/update.bin`.
