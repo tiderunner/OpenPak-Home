@@ -9,7 +9,7 @@ BG, PLATE, DIALOG, LINE = (28, 28, 28), (46, 46, 46), (52, 52, 54), (78, 78, 82)
 DARK = (24, 24, 28)
 FG, SUB, ACCENT, TEAL = (242, 242, 242), (164, 164, 170), (32, 204, 255), (78, 211, 196)
 W, H = 1280, 720
-CARDS = [(130, 230), (500, 230), (870, 230)]          # x, y of the three 280 x 280 cards
+CARDS = [(26, 230), (342, 230), (658, 230), (974, 230)]   # x, y of the four 280 x 280 cards
 CARD = 280
 VERSION = re.search(r'^APP_VERSION\s*:=\s*(\S+)', open('Makefile').read(), re.M).group(1)
 
@@ -38,7 +38,8 @@ def main_screen():
     d.text((388, 40), 'SOS', font=font(24), fill=SUB)
     d.line([30, 88, W - 30, 88], fill=LINE, width=1)
     center(d, W / 2, 130, 'HOME startet nicht mehr? / HOME does not start?', font(28), FG)
-    items = [('Design abschalten', 'Disable design'), ('Zurück zu hekate', 'Back to hekate'),
+    items = [('Design abschalten', 'Disable design'),
+             ('Icon-Module aus', 'sys-icon / sys-tweak off'), ('Zurück zu hekate', 'Back to hekate'),
              ('Ausschalten', 'Power off')]
     for i, ((x, y), (de, en)) in enumerate(zip(CARDS, items)):
         d.rounded_rectangle([x, y, x + CARD, y + CARD], 18, fill=PLATE)
@@ -47,7 +48,13 @@ def main_screen():
             logo(d, cx - 51, cy - 51, 3, TEAL, PLATE)
             d.line([cx - 60, cy + 60, cx + 60, cy - 60], fill=PLATE, width=22)
             d.line([cx - 60, cy + 60, cx + 60, cy - 60], fill=FG, width=9)
-        elif i == 1:                                  # arrow back
+        elif i == 1:                                  # four icons, struck through
+            for k, c in enumerate((ACCENT, TEAL, TEAL, ACCENT)):
+                tx, ty = cx - 50 + k % 2 * 54, cy - 50 + k // 2 * 54
+                d.rounded_rectangle([tx, ty, tx + 46, ty + 46], 10, fill=c)
+            d.line([cx - 60, cy + 60, cx + 60, cy - 60], fill=PLATE, width=22)
+            d.line([cx - 60, cy + 60, cx + 60, cy - 60], fill=FG, width=9)
+        elif i == 2:                                  # arrow back
             d.line([cx - 40, cy, cx + 55, cy], fill=ACCENT, width=16)
             d.polygon([(cx - 62, cy), (cx - 20, cy - 40), (cx - 20, cy + 40)], fill=ACCENT)
         else:                                         # power symbol
@@ -158,7 +165,14 @@ screens = {
     'dlg_done': dialog('Design abgeschaltet', 'Die App kann das Backup wieder laden.', 'The app can load the backup again.',
                        'Zurück zu hekate / Back to hekate ...'),
     'dlg_nothing': dialog('Nichts abzuschalten', 'Keine Design-Dateien gefunden. App einmal öffnen.', 'No design files found. Open the app once.'),
-    'dlg_failed': dialog('Nicht alles verschoben', 'SD-Karte am PC prüfen.', 'Not everything was moved. Check the SD card.'),
+    'dlg_icons_ask': dialog('Icon-Module abschalten?', 'sys-icon, sys-tweak, sys-ticon starten nicht mehr.',
+                            'These modules no longer start. Nothing else changes.',
+                            'Power: Ja / Yes      Lautstärke / Volume: Nein / No'),
+    'dlg_icons_done': dialog('Icon-Module abgeschaltet', 'Die Module bleiben auf der SD-Karte.', 'The modules stay on the SD card.',
+                             'Zurück zu hekate / Back to hekate ...'),
+    'dlg_icons_nothing': dialog('Nichts abzuschalten', 'Kein sys-icon, sys-tweak oder sys-ticon aktiv.',
+                                'No sys-icon, sys-tweak or sys-ticon is active.'),
+    'dlg_failed': dialog('Nicht alles abgeschaltet', 'SD-Karte am PC prüfen.', 'Not everything was switched off. Check the SD card.'),
     'dlg_nohekate': dialog('hekate nicht gefunden', 'bootloader/update.bin fehlt. Bitte ausschalten.',
                            'update.bin is missing. Please power off.'),
 }

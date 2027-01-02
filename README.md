@@ -81,7 +81,7 @@ If HOME no longer starts, **Disable design** moves the design files into a backu
 - Make a NAND backup first, ideally use emuMMC.
 - Do not mix with NXThemes Installer or other themes.
 - **Before opening OpenPak Chat**, save and close your games. OpenPak warns that the console can freeze otherwise.
-- **sys-icon, sys-tweak and sys-ticon** do not work with Switch Patcher 0.8.0 or newer, the console can crash at boot. Move `00FF69636F6EFF00` or `00FF747765616BFF` out of `atmosphere/contents` first. The app warns you.
+- **sys-icon, sys-tweak and sys-ticon** do not work with Switch Patcher 0.8.0 or newer, the console can crash at boot. Move `00FF69636F6EFF00` or `00FF747765616BFF` out of `atmosphere/contents` first. The app warns you. If it already happened: **OpenPak HOME SOS → Icon modules off** (sys-icon / sys-tweak off) in hekate.
 - If the Switch Patcher is set to **Stock Nintendo Icons**, there are no OpenPak icons. Press **X** there and choose others.
 - The OpenPak notification (overlay) is not adapted.
 - Switching back to Nintendo? Install OpenPak HOME again, otherwise the OpenPak icons stay.

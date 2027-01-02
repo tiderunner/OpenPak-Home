@@ -6,6 +6,8 @@
 - Die Farben **Midnight Minimal** und **Vibrant Neon** aus dem Switch Patcher werden für eShop und Rewards übernommen
 - Steht der Switch Patcher auf **Stock Nintendo Icons**, sagt die App das jetzt, statt OpenPak als fehlend zu melden
 - **Neue Warnung:** sys-icon, sys-tweak und sys-ticon vertragen sich nicht mit dem Switch Patcher ab 0.8.0, die Konsole kann beim Start abstürzen. Die App zeigt, welcher Ordner weg muss
+- **OpenPak HOME SOS** kann diese Module jetzt abschalten, wenn die Konsole deshalb nicht mehr startet (**Icon-Module aus**), ganz ohne PC. Module und Icons bleiben auf der SD-Karte
+- Öffne die App nach dem Update einmal, damit SOS erneuert wird
 - „Community“ heißt in der App jetzt **Chat**
 - **Wichtig:** Spiele speichern und schließen, bevor du Chat öffnest. Laut OpenPak kann die Konsole sonst einfrieren
 
