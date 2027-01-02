@@ -5,3 +5,4 @@
 - Versionen beginnen bei 1.0.0 und zählen aufwärts (APP_VERSION im Makefile, Tag vX.Y.Z).
 - README.md (Englisch, Hauptseite) und README.de.md (Deutsch) zusammen pflegen; ebenso in rescue/.
 - Bei jeder neuen Version den Text `T_NEWS` in source/i18n.c („Was ist neu?“) in allen Sprachen anpassen.
+- Bei jeder neuen Version `python3 tools/rescue_art.py` ausführen: Die Versionsnummer in OpenPak HOME SOS ist Teil der Grafik (sonst bricht der Build ab).

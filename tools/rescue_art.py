@@ -2,6 +2,7 @@
 Writes rescue/art.h (palette + LZ77 packed pixels), docs/rescue.png (preview) and
 romfs/openpak_home_nobox.bmp (the icon of the hekate boot entry)."""
 import colorsys
+import re
 from PIL import Image, ImageDraw, ImageFont
 
 BG, PLATE, DIALOG, LINE = (28, 28, 28), (46, 46, 46), (52, 52, 54), (78, 78, 82)
@@ -10,6 +11,7 @@ FG, SUB, ACCENT, TEAL = (242, 242, 242), (164, 164, 170), (32, 204, 255), (78, 2
 W, H = 1280, 720
 CARDS = [(130, 230), (500, 230), (870, 230)]          # x, y of the three 280 x 280 cards
 CARD = 280
+VERSION = re.search(r'^APP_VERSION\s*:=\s*(\S+)', open('Makefile').read(), re.M).group(1)
 
 
 def font(size, bold=False):
@@ -56,7 +58,7 @@ def main_screen():
     d.line([30, 646, W - 30, 646], fill=LINE, width=1)
     foot = 'Lautstärke / Volume: wählen · select      Power: OK'
     d.text((W - 56 - d.textlength(foot, font=font(22)), 668), foot, font=font(22), fill=FG)
-    d.text((56, 668), 'Version 1.11.0', font=font(22), fill=SUB)
+    d.text((56, 668), 'Version ' + VERSION, font=font(22), fill=SUB)
     return im
 
 
@@ -165,7 +167,7 @@ for name, im in screens.items():
     text, size = encode(name, im)
     parts.append(text)
     total += size
-open('rescue/art.h', 'w').write('// Made by tools/rescue_art.py. Do not edit.\n' + ''.join(parts))
+open('rescue/art.h', 'w').write('// Made by tools/rescue_art.py for %s. Do not edit.\n' % VERSION + ''.join(parts))
 
 preview = screens['main_screen'].copy()               # with the ring the payload draws
 d = ImageDraw.Draw(preview)
