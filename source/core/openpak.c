@@ -7,8 +7,13 @@
 // block height of one GOB.
 // v4 also carries the Rewards star for the GameShare button: after the v3 data (49372 bytes) a
 // mirrored 40x32 picture (20x32 BC4), a 64-byte label and an RGBA colour (flag bit 7).
+// Since Switch Patcher 0.8.0 (flag bit 8) the Community icon is the Chat icon: BC1 with transparent
+// pixels instead of a background, on a button that keeps the HOME menu's own colour.
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
+#include <sys/stat.h>
 #include <zlib.h>
 #include "openpak.h"
 #include "sarc.h"
@@ -19,7 +24,7 @@ enum { SHOP_OFF = 16, SHOP_SIZE = 1024, HUB_OFF = SHOP_OFF + SHOP_SIZE, HUB_SIZE
        MIN_BRAND_SIZE = HUB_OFF + HUB_SIZE, MAX_BRAND_SIZE = 256 * 1024,
        BG_OFF = HUB_OFF + HUB_SIZE + 64 + 64, FX_OFF = BG_OFF + 4, COLORS_END = FX_OFF + 4,
        STAR_OFF = 49372, STAR_SIZE = 512, STAR_FG_OFF = STAR_OFF + STAR_SIZE + 64, STAR_END = STAR_FG_OFF + 4,
-       HAS_SHOP = 1, HAS_HUB = 2, HAS_COLORS = 1 << 4, HAS_STAR = 1 << 7, FMT_BC3 = 0x1c, FMT_BC4 = 0x1d };
+       HAS_SHOP = 1, HAS_HUB = 2, HAS_COLORS = 1 << 4, HAS_STAR = 1 << 7, THEME_CHAT = 1 << 8, FMT_BC3 = 0x1c, FMT_BC4 = 0x1d };
 
 // a: the shape (mask), rgb: its colours (Community only).
 typedef struct { uint8_t a[40 * 40], rgb[3][40 * 40]; } Icon;
@@ -36,13 +41,22 @@ static void read_shop(const uint8_t *src, Icon *ic) {
         for (int x = 0; x < 20; x++) ic->a[y * 40 + x] = ic->a[y * 40 + 39 - x] = half[y * 20 + x];
 }
 
-// The emblem as a one-colour mask: how far a pixel is from the background colour.
-static void read_hub(const uint8_t *src, const uint8_t bg[3], Icon *ic) {
+// The emblem as a one-colour mask: how far a pixel is from the background colour. Without a
+// background (bg NULL) the mask is the picture's own transparency, and transparent pixels are black.
+static void read_hub(const uint8_t *src, const uint8_t *bg, Icon *ic) {
     uint8_t lin[10 * 10 * 8], rgb[16][3];
     deswizzle(src, HUB_SIZE, lin, 10, 10, 8, 1);
     for (int b = 0; b < 100; b++) {
-        bc1_decode_block(lin + 8 * b, rgb);
+        const uint8_t *in = lin + 8 * b;
+        bc1_decode_block(in, rgb);
         for (int p = 0; p < 16; p++) {
+            if (!bg) {
+                bool clear = rd16le(in) <= rd16le(in + 2) && (in[4 + p / 4] >> (p % 4 * 2) & 3) == 3;
+                int at = (b / 10 * 4 + p / 4) * 40 + b % 10 * 4 + p % 4;
+                ic->a[at] = clear ? 0 : 255;
+                for (int c = 0; c < 3; c++) ic->rgb[c][at] = clear ? 0 : rgb[p][c];
+                continue;
+            }
             int dr = abs(rgb[p][0] - bg[0]), dg = abs(rgb[p][1] - bg[1]), db = abs(rgb[p][2] - bg[2]);
             int d = dr > dg ? dr : dg;
             if (db > d) d = db;
@@ -50,6 +64,26 @@ static void read_hub(const uint8_t *src, const uint8_t bg[3], Icon *ic) {
             int at = (b / 10 * 4 + p / 4) * 40 + b % 10 * 4 + p % 4;
             ic->a[at] = d > 255 ? 255 : d;
             for (int c = 0; c < 3; c++) ic->rgb[c][at] = rgb[p][c];
+        }
+    }
+}
+
+// The two colours of a picture without a background: that of its first drawn pixel, and the drawn
+// colour farthest from it.
+static void hub_marks(const Icon *ic, uint8_t m[2][3]) {
+    int first = -1, far = -1;
+    memset(m, 0, 6);
+    for (int i = 0; i < 40 * 40; i++) {
+        if (!ic->a[i]) continue;
+        if (first < 0) {
+            first = i;
+            for (int c = 0; c < 3; c++) m[0][c] = m[1][c] = ic->rgb[c][i];
+        }
+        int d = 0;
+        for (int c = 0; c < 3; c++) d += abs(ic->rgb[c][i] - m[0][c]);
+        if (d > far) {
+            far = d;
+            for (int c = 0; c < 3; c++) m[1][c] = ic->rgb[c][i];
         }
     }
 }
@@ -201,6 +235,24 @@ static void paint(uint8_t *d, size_t n, const char *name, const uint8_t *vtx, co
     if (section(d, n, next, &usize) && !memcmp(d + next, "usd1", 4)) unbind(d + next, usize);
 }
 
+// Give the button pane name the palette colour of the eShop and Rewards buttons (31) instead of the
+// Online button's own (32), as OpenPak does for its Chat icon. Anything else stays.
+static void theme_base(uint8_t *d, size_t n, const char *name) {
+    uint32_t size, usize;
+    uint8_t *p = find_pic(d, n, name, &size);
+    if (!p) return;
+    size_t next = (size_t)(p - d) + size;
+    if (!section(d, n, next, &usize) || memcmp(d + next, "usd1", 4) || usize < 12) return;
+    uint8_t *usd = d + next;
+    uint32_t count = rd16le(usd + 8);
+    for (uint32_t i = 0; i < count && 12 + 12 * (i + 1) <= usize; i++) {
+        uint32_t e = 12 + 12 * i, k = rd32le(usd + e), v = rd32le(usd + e + 4);
+        if (k >= usize - e || v > usize - e || usize - e - v < 16 || v < 12) continue;
+        if (!memchr(usd + e + k, 0, usize - e - k) || strcmp((char *)usd + e + k, "C_W")) continue;
+        if (rd32le(usd + e + 8) == 0x00010004u && rd32le(usd + e + v) == 32) wr32le(usd + e + v, 31);
+    }
+}
+
 // The file name in the archive, changed in place.
 static uint8_t *member(const Sarc *s, uint8_t *raw, const char *name, size_t *n) {
     int k = sarc_find(s, name);
@@ -225,7 +277,7 @@ static void hide(uint8_t *d, size_t n, const char *name) {
 // only fits a pane small enough to stay inside the circle (small_pane).
 // Returns HUB_COLOUR, HUB_MASK (a one-colour texture that cannot take the colours) or 0.
 enum { HUB_MASK = 1, HUB_COLOUR = 2 };
-static int draw_hub(uint8_t *bntx, size_t n, const uint8_t *src, const uint8_t bg[3], const uint8_t fx[3],
+static int draw_hub(uint8_t *bntx, size_t n, const uint8_t *src, const uint8_t *bg, const uint8_t fx[3],
                     bool small_pane) {
     Tex t;
     if (!tex_find(bntx, n, "RdtIcoLR_00^s", &t) || t.w < 16 || t.h < 16 || t.w > 256 || t.h > 256) return 0;
@@ -249,6 +301,11 @@ static int draw_hub(uint8_t *bntx, size_t n, const uint8_t *src, const uint8_t b
     if ((t.fmt >> 8) != FMT_BC3) return 0;
     Icon ic;
     read_hub(src, bg, &ic);
+    static const uint8_t NONE[3] = {0, 0, 0};
+    const uint8_t *ground = bg ? bg : NONE;
+    uint8_t marks[2][3];
+    if (bg) { memcpy(marks[0], WHITE, 3); memcpy(marks[1], fx, 3); }
+    else hub_marks(&ic, marks);
     uint8_t *a = calloc(4, (size_t)t.w * t.h);             // mask, red, green, blue
     if (!a) return 0;
     size_t px = (size_t)t.w * t.h;
@@ -264,19 +321,19 @@ static int draw_hub(uint8_t *bntx, size_t n, const uint8_t *src, const uint8_t b
             for (int p = 0; p < 16; p++) {
                 uint32_t ix = x * 4 + p % 4, iy = y * 4 + p / 4;
                 bool in = ix < t.w && iy < t.h && a[iy * t.w + ix];
-                // edge pixels are blended with bg: compare against alpha-blended WHITE vs fx
-                const uint8_t *mark = fx;
+                // edge pixels are blended with the ground: compare against both marks blended with it
+                const uint8_t *mark = marks[1];
                 if (in) {
                     size_t idx = (size_t)iy * t.w + ix;
                     int af = a[idx], ib = 255 - af, dw = 0, df = 0;
                     for (int c = 0; c < 3; c++) {
                         int v = a[(c + 1) * px + idx];
-                        int ew = (af * 255 + ib * bg[c]) / 255 - v;
-                        int ef = (af * fx[c] + ib * bg[c]) / 255 - v;
+                        int ew = (af * marks[0][c] + ib * ground[c]) / 255 - v;
+                        int ef = (af * marks[1][c] + ib * ground[c]) / 255 - v;
                         dw += ew * ew;
                         df += ef * ef;
                     }
-                    if (dw < df) mark = WHITE;
+                    if (dw < df) mark = marks[0];
                 }
                 memcpy(rgb[p], mark, 3);
             }
@@ -287,9 +344,49 @@ static int draw_hub(uint8_t *bntx, size_t n, const uint8_t *src, const uint8_t b
     return ok ? HUB_COLOUR : 0;
 }
 
+bool openpak_set_to_stock(const char *path) {
+    FILE *f = fopen(path, "r");
+    if (!f) return false;
+    char line[128], key[32], value[32];
+    bool stock = false;
+    while (fgets(line, sizeof line, f))
+        if (sscanf(line, " %31[^= \t] = %31s", key, value) == 2 && !strcasecmp(key, "home_theme"))
+            stock = !strcasecmp(value, "stock") || !strcmp(value, "3");
+    fclose(f);
+    return stock;
+}
+
 static bool brand_ok(const uint8_t *brand, size_t n) {
     return brand && n >= MIN_BRAND_SIZE && n <= MAX_BRAND_SIZE && !memcmp(brand, "OPQB", 4) && rd32le(brand + 4) >= 3 &&
            crc32(0, brand + 16, n - 16) == rd32le(brand + 12);
+}
+
+static bool there(const char *root, const char *fmt, const char *tid) {
+    char rel[128], path[512];
+    struct stat st;
+    snprintf(rel, sizeof rel, fmt, tid);
+    return snprintf(path, sizeof path, "%s/%s", root, rel) < (int)sizeof path && !stat(path, &st);
+}
+
+const char *openpak_icon_clash(const char *root, const char **tid) {
+    static const char *const MODULES[][2] = {{"00FF69636F6EFF00", "sys-icon"},
+                                             {"00FF747765616BFF", "sys-tweak / sys-ticon"}};
+    char path[512];
+    uint8_t head[12] = {0};                                // magic, version, flags
+    bool live = there(root, "%s", OPENPAK_SETTINGS);       // new in 0.8.0
+    snprintf(path, sizeof path, "%s/" OPENPAK_BRAND, root);
+    FILE *f = live ? NULL : fopen(path, "rb");
+    if (f) {
+        live = fread(head, 1, sizeof head, f) == sizeof head && !memcmp(head, "OPQB", 4) && (rd32le(head + 8) & THEME_CHAT);
+        fclose(f);
+    }
+    for (int i = 0; live && i < 2; i++)
+        if (there(root, "atmosphere/contents/%s/exefs.nsp", MODULES[i][0]) &&
+            there(root, "atmosphere/contents/%s/flags/boot2.flag", MODULES[i][0])) {
+            *tid = MODULES[i][0];
+            return MODULES[i][1];
+        }
+    return NULL;
 }
 
 bool openpak_button_icons(const uint8_t *brand, size_t n, ButtonIcon out[BTN_COUNT]) {
@@ -301,11 +398,13 @@ bool openpak_button_icons(const uint8_t *brand, size_t n, ButtonIcon out[BTN_COU
     Icon ic;
     if (flags & HAS_HUB) {
         ButtonIcon *b = &out[BTN_ONLINE];
-        read_hub(brand + HUB_OFF, bg, &ic);
+        bool own = !(flags & THEME_CHAT);                  // a button colour of its own
+        read_hub(brand + HUB_OFF, own ? bg : NULL, &ic);
         memcpy(b->a, ic.a, sizeof b->a);
         memcpy(b->rgb, ic.rgb, sizeof b->rgb);
         memcpy(b->disc, bg, 3);
-        b->ok = b->colour = b->has_disc = true;
+        b->ok = b->colour = true;
+        b->has_disc = own;
     }
     if (flags & HAS_SHOP) {
         ButtonIcon *b = &out[BTN_SHOP];
@@ -402,13 +501,15 @@ bool openpak_brand_home(const uint8_t *brand, size_t brand_n, uint8_t **szs, siz
             uint8_t *p = hub ? find_pic(hub, hn, "P_LR_00", &size) : NULL;
             float w = 0, h = 0;
             if (p) { memcpy(&w, p + 8 + 68, 4); memcpy(&h, p + 8 + 72, 4); }
-            int drawn = draw_hub(bntx, n, brand + HUB_OFF, bg, fx, p && w <= 48 && h <= 48);
+            bool theme = flags & THEME_CHAT;
+            int drawn = draw_hub(bntx, n, brand + HUB_OFF, theme ? NULL : bg, fx, p && w <= 48 && h <= 48);
             if (drawn) {
                 any = true;
                 if (hub) {
                     if (drawn == HUB_COLOUR) paint(hub, hn, "P_LR_00", WHITE, BLACK, WHITE);   // texture colours
                     else paint(hub, hn, "P_LR_00", fx, WHITE, WHITE);
-                    paint(hub, hn, "P_PictBase", WHITE, bg, bg);
+                    if (theme) theme_base(hub, hn, "P_PictBase");
+                    else paint(hub, hn, "P_PictBase", WHITE, bg, bg);
                     paint(hub, hn, "P_Effect", fx, WHITE, WHITE);
                 }
             }

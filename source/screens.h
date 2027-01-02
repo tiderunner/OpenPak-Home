@@ -58,6 +58,7 @@ typedef struct {
     int lang_system;                 // Lang of the console's system language
     int lsel;                        // language picker row (0 = same as the console)
     bool openpak;                    // OpenPak's branding file is there: its icons can be switched
+    bool openpak_stock;              // OpenPak is on, but set to the stock icons: no branding file
     bool openpak_icons;              // and they go on HOME
     bool uh;                         // Ultrahand is installed: its menu can be chosen
     bool uh_menu;                    // and gets written on install

@@ -1,6 +1,7 @@
 /*
  * OpenPak HOME rescue payload.
  * "Disable design" moves the app's files into a backup the app can load again.
+ * "Icon modules off" keeps sys-icon, sys-tweak and sys-ticon from starting.
  *
  * Start-up and payload launching follow hekate's bootloader/main.c:
  * Copyright (c) 2018 naehrwert, Copyright (c) 2018-2026 CTCaer
@@ -30,8 +31,8 @@ extern void pivot_stack(u32 stack_top);
 #define CARD     280
 #define IDLE_MS  180000 // Power off after three minutes without a button.
 
-enum { ITEM_DISABLE, ITEM_HEKATE, ITEM_OFF, ITEM_COUNT };
-static const u16 card_x[ITEM_COUNT] = {130, 500, 870};
+enum { ITEM_DISABLE, ITEM_ICONS, ITEM_HEKATE, ITEM_OFF, ITEM_COUNT };
+static const u16 card_x[ITEM_COUNT] = {26, 342, 658, 974};
 static const u16 card_y = 230;
 
 static u32 *fb;
@@ -162,6 +163,23 @@ static u8 wait_button(void)
 	return btn;
 }
 
+// After the result is on the screen: back to hekate if it worked, else wait for power.
+static void finish(off_result_t res)
+{
+	if (res == OFF_DONE)
+	{
+		// Only returns if that was not possible.
+		msleep(3000);
+		back_to_hekate();
+		SHOW(dlg_nohekate, DLG_NOHEKATE);
+	}
+	else if (res == OFF_FAILED)
+		SHOW(dlg_failed, DLG_FAILED);
+
+	while (!(wait_button() & BTN_POWER))
+		;
+}
+
 // Ask, then move the files. Power says yes, a volume button says no.
 static void disable_design(void)
 {
@@ -181,20 +199,28 @@ static void disable_design(void)
 	sd_end(); // Write everything out before the power can be cut.
 
 	if (res == OFF_DONE)
-	{
-		// Straight back to hekate. Only returns if that was not possible.
 		SHOW(dlg_done, DLG_DONE);
-		msleep(3000);
-		back_to_hekate();
-		SHOW(dlg_nohekate, DLG_NOHEKATE);
-	}
 	else if (res == OFF_NOTHING)
 		SHOW(dlg_nothing, DLG_NOTHING);
-	else
-		SHOW(dlg_failed, DLG_FAILED);
+	finish(res);
+}
 
-	while (!(wait_button() & BTN_POWER))
-		;
+// Ask, then keep the icon modules from starting.
+static void disable_icons(void)
+{
+	SHOW(dlg_icons_ask, DLG_ICONS_ASK);
+	if (!(wait_button() & BTN_POWER))
+		return;
+
+	SHOW(dlg_work, DLG_WORK);
+	off_result_t res = sd_mount() ? OFF_FAILED : icon_modules_off();
+	sd_end(); // Write everything out before the power can be cut.
+
+	if (res == OFF_DONE)
+		SHOW(dlg_icons_done, DLG_ICONS_DONE);
+	else if (res == OFF_NOTHING)
+		SHOW(dlg_icons_nothing, DLG_ICONS_NOTHING);
+	finish(res);
 }
 
 void ipl_main()
@@ -244,6 +270,8 @@ void ipl_main()
 				while (!(wait_button() & BTN_POWER))
 					;
 			}
+			else if (sel == ITEM_ICONS)
+				disable_icons();
 			else
 				disable_design();
 

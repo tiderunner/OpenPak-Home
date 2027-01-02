@@ -29,7 +29,7 @@ CFLAGS := $(ARCH) -O2 -Wall -Wno-array-bounds -Wno-stringop-overflow -Wno-string
 LDFLAGS := $(ARCH) -nostartfiles -lgcc -Wl,--nmagic,--gc-sections -Xlinker --defsym=IPL_LOAD_ADDR=$(IPL_LOAD_ADDR)
 INC := -I. -I$(BDK) -I$(BL)
 
-.PHONY: all clean
+.PHONY: all clean art-version
 all: $(TARGET).bin
 
 $(TARGET).bin: $(BUILD)/$(TARGET).elf
@@ -45,7 +45,12 @@ $(BUILD)/%.o: %.c | $(BUILD)
 $(BUILD)/%.o: %.S | $(BUILD)
 	$(CC) $(CFLAGS) $(INC) -c $< -o $@
 
-$(BUILD)/main.o: art.h disable.h
+$(BUILD)/main.o: art.h disable.h | art-version
+
+# The version is part of the picture: stop when art.h was made for another one.
+APP_VERSION := $(shell sed -n 's/^APP_VERSION[[:space:]]*:=[[:space:]]*//p' ../Makefile)
+art-version:
+	@head -n 1 art.h | grep -qF ' for $(APP_VERSION). ' || { echo "art.h is not for $(APP_VERSION): run python3 tools/rescue_art.py"; exit 1; }
 
 $(BUILD):
 	mkdir -p $(BUILD)

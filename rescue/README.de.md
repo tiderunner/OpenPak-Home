@@ -5,6 +5,11 @@ Ein eigener Payload für den Fall, dass das HOME-Menü nach einem Firmware-Updat
 `switch/OpenPak-Home/backups/`. Die App kann es wieder laden. Danach startet hekate von selbst. Welche Dateien das sind, schreibt die App in
 `switch/OpenPak-Home/rescue.txt`. Andere Mods bleiben unberührt.
 
+**Icon-Module aus** hilft, wenn die Konsole beim Start mit „Atmosphere panic“ und der Title ID `00FF69636F6EFF00` (sys-icon)
+oder `00FF747765616BFF` (sys-tweak, sys-ticon) abstürzt. Diese Module vertragen sich nicht mit dem Switch Patcher ab 0.8.0.
+SOS entfernt nur ihre leere Startmarkierung `flags/boot2.flag`, Module und Icons bleiben auf der SD-Karte. Wieder einschalten
+geht mit einem Modul-Manager oder indem du die leere Datei neu anlegst.
+
 ![Menü](../docs/rescue.png)
 
 ## Testen

@@ -220,3 +220,29 @@ off_result_t design_off(const char *now)
 
 	return moved ? OFF_DONE : OFF_NOTHING;
 }
+
+off_result_t icon_modules_off(void)
+{
+	static const char *const tids[] = {
+		"00FF69636F6EFF00", // sys-icon
+		"00FF747765616BFF", // sys-tweak, sys-ticon
+	};
+	char flag[PATH_LEN];
+	u32 off = 0, failed = 0;
+
+	for (u32 i = 0; i < sizeof(tids) / sizeof(tids[0]); i++)
+	{
+		s_printf(flag, CONTENTS "/%s/flags/boot2.flag", tids[i]);
+		if (!exists(flag))
+			continue;
+		if (f_unlink(flag) == FR_OK)
+			off++;
+		else
+			failed++;
+	}
+
+	if (failed)
+		return OFF_FAILED;
+
+	return off ? OFF_DONE : OFF_NOTHING;
+}

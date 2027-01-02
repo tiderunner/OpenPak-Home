@@ -1,4 +1,17 @@
-# OpenPak HOME 1.11.0
+# OpenPak HOME 1.12.0
+
+- **OpenPak Chat:** the new icon of Switch Patcher 0.8.0 and newer is drawn correctly, without a box behind it. The button has the same colour as eShop and Rewards
+- **Install the design again once** afterwards, or the old icon stays
+- With older Switch Patchers everything looks as before
+- The Switch Patcher colours **Midnight Minimal** and **Vibrant Neon** are used for eShop and Rewards
+- If the Switch Patcher is set to **Stock Nintendo Icons**, the app now says so instead of reporting OpenPak as missing
+- **New warning:** sys-icon, sys-tweak and sys-ticon do not work with Switch Patcher 0.8.0 or newer, the console can crash at boot. The app shows which folder has to go
+- **OpenPak HOME SOS** can now switch these modules off when the console no longer starts because of them (**sys-icon / sys-tweak off**), no PC needed. Modules and icons stay on the SD card
+- Open the app once after updating so that SOS is renewed
+- "Community" is now called **Chat** in the app
+- **Important:** save and close your games before opening Chat. OpenPak warns that the console can freeze otherwise
+
+## 1.11.0
 
 - The project page no longer shows screenshots of the console UI and has a **Legal** section
 - **New start screen:** choose the Switch 2 look with **OpenPak buttons** (needs OpenPak) or with the usual **Switch buttons** (as in 2on1 by natsumecy, works without OpenPak)
