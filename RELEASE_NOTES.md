@@ -5,6 +5,7 @@
 - Mit älteren Switch Patchern sieht alles aus wie bisher
 - Die Farben **Midnight Minimal** und **Vibrant Neon** aus dem Switch Patcher werden für eShop und Rewards übernommen
 - Steht der Switch Patcher auf **Stock Nintendo Icons**, sagt die App das jetzt, statt OpenPak als fehlend zu melden
+- **Neue Warnung:** sys-icon, sys-tweak und sys-ticon vertragen sich nicht mit dem Switch Patcher ab 0.8.0, die Konsole kann beim Start abstürzen. Die App zeigt, welcher Ordner weg muss
 - „Community“ heißt in der App jetzt **Chat**
 - **Wichtig:** Spiele speichern und schließen, bevor du Chat öffnest. Laut OpenPak kann die Konsole sonst einfrieren
 

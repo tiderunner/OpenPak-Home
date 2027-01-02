@@ -514,6 +514,8 @@ static void save_report(void) {
     fprintf(f, "ultrahand: %s\nultrahand menu: %s, package %s\nkeep 5 backups: %s\nbackups: %d\n", g_v.uh ? "yes" : "no",
             g_v.uh_menu ? "on" : "off", stat("sdmc:/switch/.packages/OpenPak HOME/package.ini", &st) ? "absent" : "present",
             g_v.keep5 ? "on" : "off", g_v.nbackups);
+    const char *tid = "", *clash = openpak_icon_clash("sdmc:", &tid);
+    fprintf(f, "icon module: %s %s\n", clash ? clash : "none", tid);
     FILE *l = fopen(LAST_ERROR, "r");
     if (l) {
         char line[256];
@@ -662,6 +664,19 @@ static void show_news(void) {
     show(S_ABOUT, "%s", tr(T_NEWS));
 }
 
+// The notes at the start, one after the other: a crash at the next boot, old files, what is new.
+static bool g_warn_clash, g_warn_fw;
+static bool next_note(void) {
+    const char *tid = NULL, *name = g_warn_clash ? openpak_icon_clash("sdmc:", &tid) : NULL;
+    g_warn_clash = false;
+    if (name) { show(S_ABOUT, tr(T_WARN_CLASH), name, tid); return true; }
+    bool fw = g_warn_fw && g_v.built_for;
+    g_warn_fw = false;
+    if (fw) { show(S_ABOUT, tr(T_WARN_FIRMWARE), g_v.built_for, g_v.fw); return true; }
+    if (g_news) { show_news(); return true; }
+    return false;
+}
+
 // After the splash (and the disclaimer the first time): which buttons, with HOME's start-up sound.
 static void start_main(void) {
     g_v.splash = false;
@@ -674,8 +689,8 @@ static void start_main(void) {
     check_start();
     if (g_moved) { show(S_ABOUT, "%s", tr(g_moved)); g_moved = 0; }   // once, over the start screen
     g_news = strcmp(g_seen, APP_VERSION) != 0;
-    if (g_v.built_for) show(S_ABOUT, tr(T_WARN_FIRMWARE), g_v.built_for, g_v.fw);   // the news follow
-    else if (g_news && g_v.screen == home()) show_news();
+    g_warn_clash = g_warn_fw = true;
+    if (g_v.screen == home()) next_note();               // else after the note that is open
 }
 
 // ---- update: replace this NRO with the newest release and start it again ----
@@ -809,7 +824,7 @@ static bool activate(void) {                     // false = leave the app
         break;
     case S_ABOUT:
         g_v.screen = home();
-        if (g_news) show_news();
+        next_note();
         break;
     case S_LANG:
         save_lang(g_v.lsel);
@@ -845,7 +860,7 @@ static void back(void) {
         g_v.screen = under(g_v.screen); break;
     case S_ERROR: if (!g_v.fatal) { refresh_state(); g_v.screen = home(); } break;
     case S_INFO: g_v.screen = S_PARTS; break;
-    case S_ABOUT: g_v.screen = home(); if (g_news) show_news(); break;
+    case S_ABOUT: g_v.screen = home(); next_note(); break;
     case S_LANG: g_v.screen = home(); break;
     default: break;
     }

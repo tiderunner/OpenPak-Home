@@ -9,6 +9,7 @@ static const char *const ES[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak ha cambiado desde la última instalación.\n\nVuelve a instalar OpenPak HOME para que HOME use los nuevos iconos y colores.",
     [T_HELP_FIRMWARE] = "El sistema se actualizó desde la última instalación (%s, ahora %s).\n\nVuelve a instalar OpenPak HOME. Si esta versión aún no es compatible, quítalo.",
     [T_WARN_FIRMWARE] = "Atención: OpenPak HOME se creó para el sistema %s y esta consola tiene ahora %s.\n\nLos archivos antiguos pueden impedir que HOME arranque. Vuelve a instalar OpenPak HOME, o quítalo si esta versión aún no es compatible.",
+    [T_WARN_CLASH] = "Atención: %s no funciona con OpenPak de Switch Patcher 0.8.0 o posterior. La consola puede fallar en el próximo arranque.\n\nAntes de reiniciar, saca esta carpeta de atmosphere/contents en la tarjeta SD: %s",
     [T_NEWS] = "Nuevo en la 1.12.0\n\nNuevo icono de OpenPak Chat (Switch Patcher 0.8.0 o posterior): vuelve a instalar el diseño una vez. Cierra los juegos antes de abrir Chat o la consola puede bloquearse.",
     [T_UP_CHECKING] = "Buscando actualizaciones", [T_UP_DOWNLOADING] = "Descargando la actualización",
     [T_UP_LATEST] = "Ya tienes la versión más reciente.", [T_UP_FAILED] = "La actualización ha fallado: %s",

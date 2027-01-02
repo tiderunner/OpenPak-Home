@@ -31,4 +31,9 @@ bool stock_button_icons(const uint8_t *szs, size_t szs_n, ButtonIcon out[BTN_COU
 // OPENPAK_BRAND although OpenPak is on. path: OPENPAK_SETTINGS on the SD card.
 bool openpak_set_to_stock(const char *path);
 
+// A module that puts its own icons on HOME and starts with the console, when OpenPak is that of
+// Switch Patcher 0.8.0 or newer: both take over the system service ns:am2, and the module crashes
+// at boot. Returns its name and sets *tid (its folder in atmosphere/contents), or NULL.
+const char *openpak_icon_clash(const char *root, const char **tid);
+
 bool openpak_brand_home(const uint8_t *brand, size_t brand_n, uint8_t **szs, size_t *szs_n);

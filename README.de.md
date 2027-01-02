@@ -82,6 +82,7 @@ Startet HOME nicht mehr, verschiebt **Design abschalten** die Design-Dateien in 
 - Vorher ein NAND-Backup machen, am besten im emuMMC nutzen.
 - Nicht mit NXThemes Installer oder anderen Themes mischen.
 - **Vor dem Öffnen von OpenPak Chat** Spiele speichern und schließen. Laut OpenPak kann die Konsole sonst einfrieren.
+- **sys-icon, sys-tweak und sys-ticon** vertragen sich nicht mit dem Switch Patcher ab 0.8.0, die Konsole kann beim Start abstürzen. Vorher `00FF69636F6EFF00` oder `00FF747765616BFF` aus `atmosphere/contents` verschieben. Die App warnt davor.
 - Steht der Switch Patcher auf **Stock Nintendo Icons**, gibt es keine OpenPak-Icons. Dort **X** drücken und andere wählen.
 - Die OpenPak-Benachrichtigung (Overlay) ist nicht angepasst.
 - Zurück auf Nintendo? OpenPak HOME neu installieren, sonst bleiben die OpenPak-Symbole.

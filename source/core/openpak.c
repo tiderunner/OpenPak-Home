@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <strings.h>
+#include <sys/stat.h>
 #include <zlib.h>
 #include "openpak.h"
 #include "sarc.h"
@@ -358,6 +359,34 @@ bool openpak_set_to_stock(const char *path) {
 static bool brand_ok(const uint8_t *brand, size_t n) {
     return brand && n >= MIN_BRAND_SIZE && n <= MAX_BRAND_SIZE && !memcmp(brand, "OPQB", 4) && rd32le(brand + 4) >= 3 &&
            crc32(0, brand + 16, n - 16) == rd32le(brand + 12);
+}
+
+static bool there(const char *root, const char *fmt, const char *tid) {
+    char rel[128], path[512];
+    struct stat st;
+    snprintf(rel, sizeof rel, fmt, tid);
+    return snprintf(path, sizeof path, "%s/%s", root, rel) < (int)sizeof path && !stat(path, &st);
+}
+
+const char *openpak_icon_clash(const char *root, const char **tid) {
+    static const char *const MODULES[][2] = {{"00FF69636F6EFF00", "sys-icon"},
+                                             {"00FF747765616BFF", "sys-tweak / sys-ticon"}};
+    char path[512];
+    uint8_t head[12] = {0};                                // magic, version, flags
+    bool live = there(root, "%s", OPENPAK_SETTINGS);       // new in 0.8.0
+    snprintf(path, sizeof path, "%s/" OPENPAK_BRAND, root);
+    FILE *f = live ? NULL : fopen(path, "rb");
+    if (f) {
+        live = fread(head, 1, sizeof head, f) == sizeof head && !memcmp(head, "OPQB", 4) && (rd32le(head + 8) & THEME_CHAT);
+        fclose(f);
+    }
+    for (int i = 0; live && i < 2; i++)
+        if (there(root, "atmosphere/contents/%s/exefs.nsp", MODULES[i][0]) &&
+            there(root, "atmosphere/contents/%s/flags/boot2.flag", MODULES[i][0])) {
+            *tid = MODULES[i][0];
+            return MODULES[i][1];
+        }
+    return NULL;
 }
 
 bool openpak_button_icons(const uint8_t *brand, size_t n, ButtonIcon out[BTN_COUNT]) {

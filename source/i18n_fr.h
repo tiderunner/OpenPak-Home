@@ -132,6 +132,7 @@ static const char *const FR[T_COUNT] = {
     [T_HELP_REINSTALL] = "OpenPak a changé depuis la dernière installation.\n\nRéinstalle OpenPak HOME pour que le menu HOME reprenne les nouvelles icônes et couleurs.",
     [T_HELP_FIRMWARE] = "Le système a été mis à jour depuis la dernière installation (%s, maintenant %s).\n\nRéinstalle OpenPak HOME. Si cette version n'est pas encore prise en charge, supprime-le.",
     [T_WARN_FIRMWARE] = "Attention : OpenPak HOME a été créé pour la version %s, cette console est maintenant en version %s.\n\nLes anciens fichiers peuvent empêcher le menu HOME de démarrer. Réinstalle OpenPak HOME, ou supprime-le si cette version n'est pas encore prise en charge.",
+    [T_WARN_CLASH] = "Attention : %s n'est pas compatible avec OpenPak de Switch Patcher 0.8.0 ou plus récent. La console peut planter au prochain démarrage.\n\nAvant de redémarrer, déplacez ce dossier hors de atmosphere/contents sur la carte SD : %s",
     [T_NEWS] = "Nouveau dans la 1.12.0\n\nNouvelle icône d'OpenPak Chat (Switch Patcher 0.8.0 ou plus récent) : réinstallez le design une fois. Fermez vos jeux avant d'ouvrir Chat, sinon la console peut se figer.",
     [T_HINT_DELETE_ALL] = "Tout supprimer",
     [T_ST_REINSTALL] = "À réinstaller",
