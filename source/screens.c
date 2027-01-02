@@ -383,9 +383,9 @@ static void start_screen(const View *v, bool focus) {
             ui_rect(x + CARD_W - 24 - w, 492, w, 30, 15, LINE);
             ui_text(x + CARD_W - 12 - w, 513, 18, FG, tr(T_START_ACTIVE));
         }
-        wrap_even(tr(op ? T_START_OP_DESC : v->openpak ? T_START_SW_BEHIND : T_START_SW_DESC), 20, CARD_W - 48, buf, sizeof buf);
+        wrap_even(tr(op ? T_START_OP_DESC : v->openpak || v->openpak_stock ? T_START_SW_BEHIND : T_START_SW_DESC), 20, CARD_W - 48, buf, sizeof buf);
         paragraph(x + 24, 550, 20, 27, SUB, buf, false);
-        const char *note = tr(!op ? T_START_S2_BASE : v->openpak ? T_START_NEEDS : T_START_MISSING);
+        const char *note = tr(!op ? T_START_S2_BASE : v->openpak ? T_START_NEEDS : v->openpak_stock ? T_START_STOCK : T_START_MISSING);
         ui_text(x + 24, 614, 17, op && !v->openpak ? WARN : ACCENT, note);
     }
     char left[64];

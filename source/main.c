@@ -280,6 +280,7 @@ static void refresh_state(void) {
     Env e = {"sdmc:"};
     struct stat st;
     g_v.openpak = !stat("sdmc:/" OPENPAK_BRAND, &st);
+    g_v.openpak_stock = !g_v.openpak && openpak_set_to_stock("sdmc:/" OPENPAK_SETTINGS);
     g_v.uh = !stat("sdmc:/config/ultrahand", &st);
     g_v.state = install_state(&e, &g_pack);
     installed_system(&e, g_built, sizeof g_built);
@@ -509,7 +510,7 @@ static void save_report(void) {
     fprintf(f, "design: %s\nbuilt for: %s\nparts: %x\nreinstall needed: %s\n",
             g_v.off ? "off (Ultrahand)" : g_v.state == STATE_BASIC ? "installed" : g_v.state == STATE_OTHER ? "other files" : "not installed",
             g_built[0] ? g_built : "-", (unsigned)(g_v.state == STATE_BASIC ? installed_parts(&e) : 0), g_v.reinstall ? "yes" : "no");
-    fprintf(f, "openpak branding: %s\nopenpak icons: %s\n", g_v.openpak ? "found" : "not found", g_v.openpak_icons ? "on" : "off");
+    fprintf(f, "openpak branding: %s\nopenpak icons: %s\n", g_v.openpak ? "found" : g_v.openpak_stock ? "set to stock icons" : "not found", g_v.openpak_icons ? "on" : "off");
     fprintf(f, "ultrahand: %s\nultrahand menu: %s, package %s\nkeep 5 backups: %s\nbackups: %d\n", g_v.uh ? "yes" : "no",
             g_v.uh_menu ? "on" : "off", stat("sdmc:/switch/.packages/OpenPak HOME/package.ini", &st) ? "absent" : "present",
             g_v.keep5 ? "on" : "off", g_v.nbackups);
@@ -750,7 +751,7 @@ static bool activate(void) {                     // false = leave the app
     switch (g_v.screen) {
     case S_START:
         refresh_state();
-        if (g_v.start_sel == START_OPENPAK && !g_v.openpak) { show(S_ABOUT, "%s", tr(T_START_NO_OPENPAK)); break; }
+        if (g_v.start_sel == START_OPENPAK && !g_v.openpak) { show(S_ABOUT, "%s", tr(g_v.openpak_stock ? T_START_IS_STOCK : T_START_NO_OPENPAK)); break; }
         g_v.openpak_icons = g_v.start_sel == START_OPENPAK;
         g_v.chosen = true;
         save_settings();

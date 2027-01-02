@@ -15,7 +15,7 @@
 # OpenPak HOME
 
 Homebrew app that builds and installs a Switch 2 style HOME menu directly on the
-Switch, with **OpenPak eShop** and **OpenPak Community** in the HOME menu, plus the **OpenPak Rewards** star (Switch Patcher 0.6.0 or newer).
+Switch, with **OpenPak Chat** and **OpenPak eShop** in the HOME menu, plus the **OpenPak Rewards** star (Switch Patcher 0.6.0 or newer).
 
 > Based on [2on1 Installer](https://github.com/natsumecy/2on1-installer) by natsumecy (MIT). **Unofficial fork**, not maintained or supported by natsumecy.
 > Free and open source. Not affiliated with natsumecy, OpenPak or Nintendo. Use at your own risk.
@@ -38,7 +38,7 @@ Rendered on a PC, not photos.
 
 ## Requirements
 
-- Switch with Atmosphère, firmware **22.5.0, 23.0.1, 23.5.0 or 23.6.0**
+- Switch with Atmosphère, firmware **23.0.1, 23.5.0 or 23.6.0** (22.5.0 only with the Switch buttons, the current Switch Patcher no longer supports it)
 - For the **OpenPak buttons**: [OpenPak Switch Patcher](https://github.com/openpak/switch-patcher), switched to **OpenPak**. With **Switch buttons** it works without it
 
 ## Installation
@@ -80,6 +80,8 @@ If HOME no longer starts, **Disable design** moves the design files into a backu
 
 - Make a NAND backup first, ideally use emuMMC.
 - Do not mix with NXThemes Installer or other themes.
+- **Before opening OpenPak Chat**, save and close your games. OpenPak warns that the console can freeze otherwise.
+- If the Switch Patcher is set to **Stock Nintendo Icons**, there are no OpenPak icons. Press **X** there and choose others.
 - The OpenPak notification (overlay) is not adapted.
 - Switching back to Nintendo? Install OpenPak HOME again, otherwise the OpenPak icons stay.
 - **HOME does not start?** Use **OpenPak HOME SOS** in hekate, or delete `atmosphere/contents/0100000000001000` on the SD card.

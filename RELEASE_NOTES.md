@@ -1,4 +1,14 @@
-# OpenPak HOME 1.11.0
+# OpenPak HOME 1.12.0
+
+- **OpenPak Chat:** Das neue Icon aus dem Switch Patcher ab 0.8.0 wird richtig gezeichnet, ohne Kasten dahinter. Der Button hat dieselbe Farbe wie eShop und Rewards
+- **Design danach einmal neu installieren**, sonst bleibt das alte Icon
+- Mit älteren Switch Patchern sieht alles aus wie bisher
+- Die Farben **Midnight Minimal** und **Vibrant Neon** aus dem Switch Patcher werden für eShop und Rewards übernommen
+- Steht der Switch Patcher auf **Stock Nintendo Icons**, sagt die App das jetzt, statt OpenPak als fehlend zu melden
+- „Community“ heißt in der App jetzt **Chat**
+- **Wichtig:** Spiele speichern und schließen, bevor du Chat öffnest. Laut OpenPak kann die Konsole sonst einfrieren
+
+## 1.11.0
 
 - Die Projektseite kommt ohne Screenshots der Konsolen-Oberfläche aus, dafür mit einem Abschnitt **Rechtliches**
 - **Neuer Startbildschirm:** Du wählst den Switch-2-Look mit **OpenPak-Buttons** (braucht OpenPak) oder mit den normalen **Switch-Buttons** (wie im 2on1 von natsumecy, geht auch ohne OpenPak)
